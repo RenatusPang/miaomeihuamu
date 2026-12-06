@@ -350,6 +350,14 @@ def comparison_table(kind, lang):
                 [('改乌唇', 'Dark-lip colour correction'), ('原生唇底色发乌、发暗或暗沉不均', 'Natural dark, dull or uneven lip undertone'), ('先用暖调互补色乳做底层转色中和，再按透色过渡，避免重色硬盖发浊', 'Warm complementary neutralisation before soft layering rather than heavy dark cover'), ('有结痂期，恢复时间与是否分次需面诊后说明，不预设统一天数；一年内免费补色', 'Scabbing phase; healing timeline and staging assessed in person without a fixed day count; free touch-up within 1 year')],
             ],
         ),
+        'philtrum': (
+            ('单做纹人中窝与搭配扩唇评估对比', 'Standalone philtrum shading vs pairing with lip-contour refinement'),
+            [('评估方向', 'Assessment focus'), ('适合基础特征', 'Suitable base characteristics'), ('操作重点', 'Technical emphasis'), ('不建议勉强做的情况', 'When it is not advised')],
+            [
+                [('单做纹人中窝', 'Standalone philtrum shading'), ('唇峰清晰、上唇厚度适中，仅鼻底到唇峰之间偏平或正面中庭略显空长', 'Crisp Cupid’s bow and balanced upper lip, with a flat or visually long mid-groove'), ('顺生理凹陷做低饱和柔雾明暗过渡，贴合原生肤色本影、素颜不显灰脏', 'Ultra-soft, low-saturation tonal shadow blended to natural skin undertone so it stays subtle bare-faced'), ('本身人中偏短、或上唇偏厚外翻者，面诊时会直接说明不建议勉强做', 'Naturally short philtrum or full, everted upper lip—advised against at consultation')],
+                [('纹人中窝 + 扩唇（唇形调整）协同评估', 'Philtrum shading + lip-contour refinement'), ('人中视觉偏长，同时伴随上唇略薄或唇峰轮廓偏平', 'Visually long philtrum paired with a slightly thin upper lip or flat Cupid’s bow'), ('上唇峰做克制轮廓微调配合鼻底人中窝柔雾呼应，不注射填充、不改变软组织体积', 'Restrained upper-lip edge refinement paired with soft nasal-base shading; no fillers or tissue volume change'), ('先经30–45分钟一对一试画看自然光协调度再决定，不预设统一恢复天数，均含一年内免费补色', 'Previewed 1-on-1 for 30–45 min in natural light first; no fixed downtime promise; free touch-up within 1 year')],
+            ],
+        ),
     }
     if kind not in specs:
         return ''
@@ -650,7 +658,7 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
             schemas.append(video_schema)
     kind='Article' if article_data else ('CollectionPage' if key in ('works.html','posts') else 'AboutPage' if key=='about.html' else 'WebPage')
     previous=next((s for s in old.get('schemas',[]) if s.get('@type')==kind),{})
-    page={**previous,'@context':'https://schema.org','@type':kind,'@id':canonical+'#webpage','url':canonical,'name':title,'description':description,'inLanguage':'en' if lang else 'zh-CN','about':{'@id':BASE+'/#business'}}
+    page={**previous,'@context':'https://schema.org','@type':kind,'@id':canonical+'#webpage','url':canonical,'name':title,'description':description,'inLanguage':'en' if lang else 'zh-CN','dateModified':DATE,'about':{'@id':BASE+'/#business'}}
     page['isPartOf']={'@id':BASE+'/#website'}
     if key=='about.html':
         philosophy=design_philosophy(lang)
