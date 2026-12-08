@@ -23,6 +23,19 @@ def release_metadata():
             'revision': revision, 'built_at': datetime.now(timezone.utc).isoformat(),
             'preview': branch != 'main'}
 
+def unpublished_work_media():
+    published = set()
+    unpublished = set()
+    for path in (ROOT / 'content' / 'works').glob('*.json'):
+        for record in json.loads(path.read_text(encoding='utf-8')):
+            destination = published if record.get('published') else unpublished
+            for field in ('image', 'video', 'thumbnail', 'cover'):
+                media = record.get(field)
+                if isinstance(media, str) and media.startswith('/assets/'):
+                    destination.add(media.removeprefix('/'))
+    return unpublished - published
+
+
 def package():
     # This tool owns only the exact generated _site directory inside this repo.
     if TARGET.exists():
@@ -32,8 +45,17 @@ def package():
     TARGET.mkdir()
     for path in ROOT.glob('*.html'):
         shutil.copy2(path, TARGET / path.name)
+    excluded_media = unpublished_work_media()
+
+    def ignore_unpublished_media(directory, names):
+        return [
+            name for name in names
+            if (Path(directory) / name).relative_to(ROOT).as_posix() in excluded_media
+        ]
+
     for name in ('en', 'posts', 'assets', 'ai', '.well-known', 'admin'):
-        shutil.copytree(ROOT / name, TARGET / name)
+        ignore = ignore_unpublished_media if name == 'assets' else None
+        shutil.copytree(ROOT / name, TARGET / name, ignore=ignore)
     for name in ('CNAME', 'robots.txt', 'sitemap.xml', 'feed.xml', 'llms.txt', '.nojekyll', 'ac24bc4e094f0ac7aafd079556f45bef.txt'):
         path = ROOT / name
         if path.is_file():
