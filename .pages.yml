@@ -1593,6 +1593,26 @@
               }
             },
             {
+              "name": "image_alt",
+              "label": "本段配图替代文字（中文）",
+              "type": "string"
+            },
+            {
+              "name": "image_alt_en",
+              "label": "本段配图替代文字（English）",
+              "type": "string"
+            },
+            {
+              "name": "image_caption",
+              "label": "本段配图图注（中文）",
+              "type": "text"
+            },
+            {
+              "name": "image_caption_en",
+              "label": "本段配图图注（English）",
+              "type": "text"
+            },
+            {
               "name": "case_photo_zh",
               "label": "中文案例图与出处",
               "type": "object",

@@ -3,6 +3,7 @@
 These tests never touch the active work records or a remote repository.
 Run: python tools/test_cms.py
 """
+import html
 import json
 import re
 import shutil
@@ -223,6 +224,78 @@ class ContentFlow(unittest.TestCase):
             structured_article=next(s for s in schemas if s['@type']=='Article')
             self.assertIn('CMS conclusion paragraph'+suffix,structured_article['articleBody'])
             self.assertEqual(len(structured_article['image']),9)
+
+    def test_related_articles_and_breadcrumbs_use_same_language_routes(self):
+        self.build()
+        base='https://miaomeihuamu.com'
+        routes=json.loads(self.source('content/brand/routes.json'))
+        sources={r:self.source(r.lstrip('/')+('index.html' if r.endswith('/') else '')) for r in routes}
+        outbound={r:{href.split('#',1)[0] for href in re.findall(r'<a\s[^>]*href="([^"]+)"',source)}
+                  for r,source in sources.items()}
+        for lang_prefix,heading,home_name in (('/', '专业知识', '首页'),('/en/', 'Journal', 'Home')):
+            same_lang={r for r in routes if r.startswith('/en/')==(lang_prefix=='/en/')}
+            journal=lang_prefix+'posts/'
+            guide=lang_prefix+('eyebrow-tattoo-shanghai-guide.html' if lang_prefix=='/en/' else 'posts/eyebrow-tattoo-shanghai-guide.html')
+            articles={r for r in same_lang if r.startswith(journal) and r!=journal}|{guide}
+            for route in same_lang:
+                with self.subTest(route=route):
+                    self.assertGreaterEqual(sum(route in outbound[r] for r in same_lang-{route}),3)
+                    source=sources[route]
+                    schemas=[json.loads(s) for s in re.findall(r'<script type="application/ld\+json">(.*?)</script>',source,re.S)]
+                    crumbs=[s['itemListElement'] for s in schemas if s['@type']=='BreadcrumbList']
+                    if route==lang_prefix:
+                        self.assertEqual(crumbs,[])
+                        continue
+                    self.assertEqual(len(crumbs),1)
+                    if route not in articles:
+                        self.assertEqual([item['item'] for item in crumbs[0]],[base+lang_prefix,base+route])
+                        continue
+                    related=re.search(r'<nav class="article-related"[^>]*>(.*?)</nav>',source,re.S)
+                    self.assertIsNotNone(related)
+                    links=re.findall(r'<a href="([^"]+)">(.*?)</a>',related[1],re.S)
+                    urls=[url for url,label in links]
+                    self.assertEqual(len(set(urls)),5)
+                    self.assertEqual(len(urls),5)
+                    self.assertEqual(urls[3:],[lang_prefix+'works.html',lang_prefix+'area.html'])
+                    for url,label in links[:3]:
+                        self.assertIn(url,articles-{route})
+                        self.assertIn('<h1>'+label+'</h1>',sources[url])
+                    if route==journal+'eyeline.html':
+                        self.assertEqual(urls[:3],[journal+'hairline.html',journal+'lip-projects.html',guide])
+                    self.assertEqual([item['position'] for item in crumbs[0]],[1,2,3])
+                    self.assertEqual([item['item'] for item in crumbs[0]],[base+lang_prefix,base+journal,base+route])
+                    self.assertEqual([item['name'] for item in crumbs[0]][:2],[home_name,heading])
+                    self.assertEqual(crumbs[0][-1]['name'],next(s['headline'] for s in schemas if s['@type']=='Article'))
+
+    def test_article_media_alt_caption_and_schema_follow_cms(self):
+        path=self.root/'content/articles/wild-brow-methods.json'
+        original=path.read_bytes()
+        self.addCleanup(path.write_bytes,original)
+        article=json.loads(original)
+        article['title']+=' CMS <&>'
+        article['title_en']+=' CMS <&>'
+        article['sections'][0].update(image='/assets/hero-model.webp',
+                                      image_alt='CMS 中文替代文字 <&>"',image_alt_en='CMS English alt <&>"',
+                                      image_caption='CMS 中文图注 <&>',image_caption_en='CMS English caption <&>')
+        article['sections'][1]['image']='/assets/case-d-white-clip.webp'
+        self.write(path,article)
+        self.build()
+        for prefix,suffix in (('',''),('en/','_en')):
+            with self.subTest(lang=suffix):
+                source=self.source(prefix+'posts/wild-brow-methods.html')
+                for i,section in enumerate(article['sections'][:2],1):
+                    part=source.split(f'<section id="section-{i}">',1)[1].split('</section>',1)[0]
+                    title=section['title'+suffix]
+                    alt=html.escape(section.get('image_alt'+suffix) or title,quote=True)
+                    caption=html.escape(section.get('image_caption'+suffix) or title,quote=True)
+                    self.assertIn(f'<img src="{section["image"]}" alt="{alt}"',part)
+                    self.assertIn(f'<figcaption>{caption}</figcaption>',part)
+                schemas=[json.loads(s) for s in re.findall(r'<script type="application/ld\+json">(.*?)</script>',source,re.S)]
+                self.assertEqual(next(s for s in schemas if s['@type']=='Article')['image'],
+                                 ['https://miaomeihuamu.com'+s['image'] for s in article['sections'] if s.get('image')])
+                # Related links must follow the edited target title, escaped as HTML.
+                self.assertIn(f'<a href="/{prefix}posts/wild-brow-methods.html">{html.escape(article["title"+suffix],quote=True)}</a>',
+                              self.source(prefix+'posts/hand-vs-machine.html'))
 
     def test_article_identifiers_cannot_escape_the_article_directory(self):
         article = dict(self.steps); article['slug'] = '../../admin/index'

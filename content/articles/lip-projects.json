@@ -1,33 +1,43 @@
 {
   "slug": "lip-projects",
-  "title": "扩唇与改乌唇：轮廓和颜色的区别",
-  "title_en": "Lip-contour refinement and colour correction",
-  "intro": "很多人咨询唇部项目时，容易把“想让嘴唇轮廓更饱满清晰”和“想把发乌发暗的唇底提亮”混为一谈。其实扩唇与改乌唇解决的是完全不同的两件事。",
-  "intro_en": "Many enquiries mix up wanting a clearer lip silhouette with wanting to neutralise dark, cool lip undertones. Contour refinement and dark-lip colour correction tackle two separate issues.",
+  "title": "扩唇与改乌唇：先分清轮廓与底色",
+  "title_en": "Lip-contour refinement and dark-lip colour correction",
+  "intro": "扩唇与改乌唇都是纹绣项目。扩唇主要调整唇峰、唇弓和边缘的视觉轮廓；改乌唇主要看原生唇底色与转色方法。两种需求可以同时存在，先判断素颜时困扰你的是唇形边界，还是唇面颜色。",
+  "intro_en": "Both are permanent makeup services. Lip-contour refinement focuses on the visual outline of the Cupid’s bow and lip margin; dark-lip colour correction begins with the natural undertone. Both concerns can coexist, so assess whether the outline or colour is the main issue when the lips are bare.",
   "sections": [
     {
-      "title": "扩唇 / 唇形调整：微调唇峰与边界，不增加实际组织体积",
-      "title_en": "Lip-contour refinement: subtle edge framing without volume filler",
-      "description": "扩唇（唇形调整）主要针对唇形边界模糊、唇峰偏平、上唇略薄或者两侧嘴角视觉略下垂的情况。操作采用电流仪在原生唇缘外侧做非常克制的轮廓与比例微调，让唇峰弧度和上下唇视觉协调度更清楚。必须讲清的边界是：扩唇属于视觉轮廓调整，不会增加真实的唇部组织体积，也不是靠整唇大面积盖浓色来冒充饱满。",
-      "description_en": "Lip-contour refinement targets blurred borders, flat Cupid’s bows or upper/lower proportion balance using an electric instrument with conservative placement along the natural margin. It refines visual shape and does not add physical tissue volume like injectable fillers."
+      "title": "扩唇看唇峰、唇弓和上下唇比例",
+      "title_en": "Contour refinement: the Cupid’s bow and lip proportions",
+      "description": "唇峰偏平、边缘模糊，和嘴唇本身偏薄是不同的情况。扩唇以原生唇弓为基础，做克制的视觉轮廓微调，重点是描出的弧线能否自然接回原来的唇缘，以及上下唇的比例是否合适。扩唇不会增加实际组织体积，设计线画出来之后，也要在正面和自然表情下看整体是否协调。",
+      "description_en": "A flat Cupid’s bow, blurred edge and naturally thin lips are different concerns. Contour refinement works with the existing lip shape, making restrained visual adjustments. Examine how the proposed arc meets the natural margin and how the upper and lower lips relate to each other. It adds no physical tissue volume; review the drawn proposal from the front and with a relaxed expression.",
+      "image": "/assets/works/lip-contour-design-detail.webp",
+      "image_alt": "扩唇设计局部，原生唇缘外可见画出的唇峰及上下唇轮廓线",
+      "image_alt_en": "Close-up of a lip-contour design with a drawn Cupid’s bow and proposed outline around the natural lip margin",
+      "image_caption": "本店公开扩唇作品的设计阶段局部。图中可见拟调整的唇峰和边缘线，不是最终留色记录。",
+      "image_caption_en": "A crop of the design stage in the studio’s published lip-contour portfolio, showing the proposed outline rather than a healed colour result."
     },
     {
-      "title": "改乌唇：为什么必须先用暖调互补色乳转色，不能直接拿红色硬盖",
-      "title_en": "Dark-lip correction: warm complementary neutralisation before soft layering",
-      "description": "如果原生唇底色本身发乌、发青紫或局部暗沉不均，直接涂一层正红或粉红重色硬盖上去，底下的深暗色素透出来后，最终反色往往更发暗发浊甚至泛灰紫。描眉画目处理改乌唇的底层逻辑是：先评估乌暗程度与冷暖底调，先用偏暖调的互补色乳（如针对青紫乌调的暖橘/明暖调）把冷暗底色中和转暖，再结合自身皮肤透色情况做轻柔过渡，不追求一次性涂成厚重口红感。",
-      "description_en": "Applying bright red or pink straight onto naturally dark, cool or uneven lips leaves underlying grey-purple tones showing through, resulting in a muddy healed shade. Proper dark-lip correction first balances cool undertones with warm complementary pigment before layering translucent colour smoothly."
+      "title": "改乌唇看原生底色与透色",
+      "title_en": "Colour correction: underlying tone and how it shows through",
+      "description": "唇底颜色偏深、偏冷或者深浅不均时，直接覆盖很饱和的红粉色，后期颜色仍可能显暗或发浊。描眉画目·定制美学在面诊中先判断原生底色的冷暖和深浅，再评估是否适合用暖调互补色乳做底层转色。过渡颜色也要结合个人肤色和原生唇色，不宜仅凭喜欢的色号确定最后的方案。",
+      "description_en": "When the natural lip tone is dark, cool or uneven, covering it with saturated red or pink can still leave a muted or muddy appearance. At Miaomeihuamu, the consultation assesses undertone and depth before considering warm complementary colour for balancing the base. Colour transitions should suit existing lip colour and skin tone rather than being selected from a lipstick shade alone.",
+      "image": "/assets/works/dark-lip-closeup-center.jpg",
+      "image_alt": "改乌唇作品斜侧近照，唇峰、唇面红润色调与自然纹理可见",
+      "image_alt_en": "Angled close-up from the dark-lip colour correction portfolio showing the Cupid’s bow, lip colour and natural texture",
+      "image_caption": "本店改乌唇公开作品局部。可观察唇缘、唇面色彩过渡和纹理；单张照片不说明调整次数或恢复后的留色。",
+      "image_caption_en": "A close-up from the studio’s published dark-lip portfolio, showing the edge, colour transition and texture. One photograph does not establish the number of sessions or healed retention."
     },
     {
-      "title": "底色越深越要看是否需要分次，以及是否搭配“纹人中窝”",
-      "title_en": "Staging deep undertones and optional pairing with philtrum shading",
-      "description": "轻度唇周暗沉与重度全唇乌暗的转色工作量不一样，是否一次调整还是分次逐步提亮，需要面诊看到素颜自然光下的真实唇色后再决定，不保证单次一定达到某一种指定口红色号。此外，如果本身不仅想微调唇峰，还觉得中庭略偏长，面诊时也可以同步评估“扩唇 + 纹人中窝”的光影配合。",
-      "description_en": "Mild dullness along the border differs from deep all-over dark undertones, so whether staging is sensible must be judged in natural light rather than promising an exact lipstick shade in one session. Clients wanting subtle mid-face proportion balance can also explore philtrum shading alongside contour work."
+      "title": "底色深浅不同，是否分次要面诊判断",
+      "title_en": "Deeper undertones may need a staged assessment",
+      "description": "只有唇周偏暗，和整片唇面底色较深，所需的转色方案可能不同。面诊最好看素颜、自然光下的唇色，并把希望改变的部位具体指出来，再决定是否需要分次调整。想调整唇峰同时又在意人中视觉长度，也可以一起评估纹人中窝，但这与底色转色仍是不同的设计问题。",
+      "description_en": "A darker border and a deep undertone across the whole lip may call for different approaches. Examine bare lips in natural light and identify the area of concern before deciding whether correction should be staged. If upper-lip shape and perceived philtrum length are both concerns, shading can be assessed alongside contour refinement, separately from colour correction."
     },
     {
-      "title": "恢复期区分：两类都有结痂期，但时间参考不同",
-      "title_en": "Different healing timelines: both involve scabbing, not the same day count",
-      "description": "扩唇和改乌唇都不属于“无尴尬期、当天随便碰水”的品类，两者在恢复过程中都会经历结痂期：扩唇的门店经验恢复期参考约3天；改乌唇由于每个人的底色深度和皮肤更新节奏差异很大，不预设统一恢复天数，需要现场说明护理。两类项目均享有一年内免费补色，具体复看时机按各自返色稳态安排。",
-      "description_en": "Unlike instrument brow work, both lip services involve a scabbing phase. Contour refinement typically uses around three days as an experience guide, whereas dark-lip correction is never assigned a single universal day count due to wide individual variation. Both include free touch-ups within one year."
+      "title": "恢复与返色的预期",
+      "title_en": "Healing and colour expectations",
+      "description": "扩唇和改乌唇都有结痂期。扩唇约3天是门店经验参考，实际恢复因人而异。改乌唇不预设统一恢复天数，护理和复看时间需要根据本人的底色及实际恢复情况说明。刚做完的颜色和后续留色需要分开看，不能用当日照片直接判断最终色号。",
+      "description_en": "Both services involve a scabbing phase. Around three days for contour refinement is an experience-based guide, with individual variation. Dark-lip correction has no fixed universal recovery period; aftercare and review timing depend on the individual assessment and actual healing. Colour photographed immediately after treatment is not evidence of the eventual retained shade."
     }
   ]
 }

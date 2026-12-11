@@ -137,6 +137,12 @@ def validate():
             raise ValueError(f'{path.name}: 请保留文章正文段落')
         for index, section in enumerate(article['sections']):
             local_media(section.get('image'), required=slug == 'wild-brow-9-steps' and index < 9)
+            media_text = [section.get(key) for key in ('image_alt', 'image_alt_en', 'image_caption', 'image_caption_en')]
+            if any(value is not None and not isinstance(value, str) for value in media_text):
+                raise ValueError(f'{path.name}: 配图替代文字与图注须为文字')
+            if any(value and value.strip() for value in media_text):
+                if not section.get('image') or not all(value and value.strip() for value in media_text):
+                    raise ValueError(f'{path.name}: 为配图填写专属说明时须保留图片及中英文替代文字、图注')
             case_photo = section.get('case_photo_zh') or {}
             if case_photo.get('image'):
                 local_media(case_photo['image'], required=True)

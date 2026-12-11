@@ -1,33 +1,38 @@
 {
   "slug": "men-brow",
-  "title": "男士骨相野生眉设计：保留原生英气，不做生硬“画眉感”",
-  "title_en": "Men’s hair-stroke brow design: working with bone structure without an over-drawn look",
-  "intro": "很多男生想改善断眉、缺眉尾、眉毛散乱或稀疏显没精神，但最怕做完变成“两条描出来的精致网红女眉”。男士野生眉的设计重心在顺应眉骨结构与原生粗硬毛流。",
-  "intro_en": "Men considering hair-stroke brows for missing tails, gaps or scattered hair often worry about ending up with overly refined, drawn-on brows. Designing for men focuses on stronger brow ridges and coarser natural hair direction.",
+  "title": "男士骨相野生眉：眉形和毛流怎么设计",
+  "title_en": "Men’s hair-stroke brows: shape, hair direction and tail design",
+  "intro": "男士骨相野生眉要先看原生眉框、眉骨和毛流，再决定哪里需要补线。眉毛本身有浓密基础时，常常只缺眉腰或眉尾的一小段；做得过浓、边缘太齐，反而容易看出画眉感。",
+  "intro_en": "Men’s hair-stroke brow design begins with the existing brow frame, brow bone and hair direction. Naturally dense brows may only need a small adjustment through the body or tail. An overly dark, uniform outline can look drawn on, especially when the rest of the face is bare.",
   "sections": [
     {
-      "title": "先明确门店规则：不单设独立档位，共用定制设计体系",
-      "title_en": "Studio policy clarity: no separate men’s tier or separate pricing structure",
-      "description": "在描眉画目·定制美学，男士野生眉不作为单独划分出来的新增收费档位或独立项目单列，而是同样归入我们的仪器野生眉私人定制体系——由乐乐老师一对一结合你的五官骨骼、毛发条件选择合适工具与线条结构。具体当前门店项目定价均可在大众点评当期页面查看，到店前先讲清楚、不做升单。",
-      "description_en": "At Miaomeihuamu, men’s hair-stroke brows are not sold as a separate project tier or separate pricing category—they follow our core bespoke instrument brow system, tailored by Lele to each client’s bone structure and hair density with transparent pricing on Dianping and zero upselling."
+      "title": "先看原生眉毛与五官的关系",
+      "title_en": "Start with natural brows in relation to the face",
+      "description": "描眉画目·定制美学的乐乐老师在设计时，会结合五官量感、眉骨起伏、眉眼距离和原生毛发生长方向。有人适合留一点厚度，有人只需要收拾散乱的边缘，眉头的疏密也要跟自己原来的眉毛衔接。眉形是否显得利落，要放回整张脸上看，单独看眉毛的粗细很容易误判。",
+      "description_en": "Lele at Miaomeihuamu considers facial proportions, the brow ridge, the distance between brows and eyes, and existing hair direction. Some brows suit a little more visual weight, while others need only a tidier edge. Density at the start should connect with the existing hair. Judge the shape in the context of the whole face."
     },
     {
-      "title": "男士眉与女士眉的核心差异：眉骨起伏、毛发粗硬与下缘留白",
-      "title_en": "Key differences in male design: brow-bone depth, coarse hair and clean lower edges",
-      "description": "男士面部的额结节与眉弓骨通常更明显，原生毛发往往偏粗硬、长短不一或向斜上方/外侧杂乱散落。设计男士骨相野生眉时，最忌讳画出又细又弯的拱形边框或者拿重色把整条眉涂满：线条需要更干脆粗放一点，顺着原本粗硬毛发的生长趋势去补强眉头聚拢感和眉尾延伸收束，把散落杂乱的视觉重心收进眉骨线条里，同时在眉心和眉尾保留充分透肤感，看着像自己长出来的浓密好眉，而不是化过妆。",
-      "description_en": "Men typically have more pronounced brow ridges and thicker, less uniform hairs. Over-arched or solidly shaded outlines immediately look artificial on a male face. Instead, firmer structural strokes follow coarse natural growth to tighten scattered edges, extend sparse tails and preserve natural skin gaps so brows read authentic rather than cosmetic."
+      "title": "缺眉尾时，观察眉腰到眉尾的毛流",
+      "title_en": "For a short tail, examine the transition from body to tail",
+      "description": "前半截有毛、后半截突然变细或者露白的眉毛，重点看眉腰的转折和外眼角附近的落点。对比作品中的两幅局部，眉头到眉身的粗细变化、眉尾收束以及皮肤之间的留白都看得见。视觉衔接需要考虑原生毛质和方向，单靠一条齐整的轮廓线容易在有毛和没毛的位置留下明显分界。",
+      "description_en": "Where the front of the brow is full and the outer half becomes faint or short, examine the transition through the body and the position near the outer eye corner. The two close-ups below show changes in stroke density, the narrowing tail and the visible gaps between hairs. A smooth visual connection depends on the existing hair texture and direction; a rigid outline can highlight the gap.",
+      "image": "/assets/works/men-brow-before-after.webp",
+      "image_alt": "男士野生眉双幅眉眼近照，展示眉身毛流及眉尾收束",
+      "image_alt_en": "Two close-up records of men’s brows showing hair direction through the body and taper at the tail",
+      "image_caption": "本店公开作品记录：观察眉腰到眉尾的过渡、毛流方向与留白。图片未标注拍摄间隔，不作为恢复期或长期留色的依据。",
+      "image_caption_en": "From the studio’s published portfolio. Observe the body-to-tail transition, hair direction and visible skin gaps. The photographs do not specify the interval between captures or establish long-term retention."
     },
     {
-      "title": "常见需要调整的三类男士基础：缺眉尾、局部断口与眉毛散淡",
-      "title_en": "Three common male briefs: short tails, local breaks and scattered lightness",
-      "description": "从本店真实男士模特与顾客作品记录来看，常见诉求主要有三类：① 眉头偏浓但后半截明显变少、缺眉尾，正面显得眼角外侧发空；② 童年小磕碰或局部毛囊缺失留下的小块断眉；③ 整体眉毛颜色浅且往四周散长、不修边幅。每一种都不会搞成“一条线涂死”，而是通过局部补线与杂毛轮廓收束整理出清爽有神的眉眼比例。",
-      "description_en": "Common requests seen in our men’s portfolio include dense brow heads with faint or short tails, local notches from old scars, and pale hairs spreading loosely without definition. Each is resolved by reinforcing missing direction and framing clean edges without blocking out natural skin."
+      "title": "稀疏和局部断眉的处理重点不同",
+      "title_en": "Different considerations for sparse brows and local gaps",
+      "description": "整条眉毛都偏淡时，要看原本轮廓还在不在、眉毛主要往哪里长。局部断眉则需要先确认断口周围的毛流以及皮肤基础，判断是否适合补线。有些散乱的眉毛只需修整和试画，保留原本的框架就足够。纹绣能补充视觉上的毛流感，原生毛发的生长情况并不会因为补线而改变。",
+      "description_en": "For faint brows throughout, check whether the underlying outline remains and where the natural hairs grow. A local break calls for assessment of the surrounding hair and skin before adding strokes. Some scattered brows benefit from grooming and a trial drawing alone. Pigmented strokes can supply visual hair-like detail, but they do not change actual hair growth."
     },
     {
-      "title": "仪器操作没有尴尬期，可先到店免费试画再决定",
-      "title_en": "Instrument work avoids awkward flaking; preview free in studio first",
-      "description": "对于平时要见客户或正常上班、几乎从不画眉的男生来说，画派仪器与双仪器方案最大的省心处就是没有尴尬期，操作当天即可正常洗脸（具体以当次所选方式及老师嘱咐为准），留色通常参考约2–3年，自然代谢后干净不积红蓝底色。到店设计免费约30–45分钟，乐乐老师先给你画出来看镜子对比满意再决定做不做，所有项目一样包含一年内免费补色。",
-      "description_en": "For men who never wear brow makeup and return straight to work, our instrument brow approach avoids heavy flaking and allows same-day face washing, with a two-to-three-year working retention guide and clean fading without red or blue undertone buildup. Book a free 30–45 minute trial drawing first, backed by one-year free touch-ups."
+      "title": "单仪器、双仪器与手工如何选择",
+      "title_en": "Choosing single-instrument, dual-instrument or manual brows",
+      "description": "如果想保留原生感，先明确是只补基础轮廓和毛流，还是希望眉身增加层次。画派仪器野生眉按原生毛质选择工具；适合画派双仪器初绒野生眉的设计，会用主线组织结构、绒毛线丰富疏密。手工野生眉通常需要较好的原生眉基础。选择前看试画的眉头浓淡、两侧眉峰位置和眉尾长度，护理与留色再按具体项目及个人情况确认。",
+      "description_en": "Discuss whether the goal is basic outline and hair flow or a more layered brow body. Huapai single-instrument work selects the tool for existing hair texture. Where dual-instrument work suits the design, main strokes establish structure and fine strokes vary density. Manual brows often suit an established natural framework. Compare the trial shape at the start, arch and tail, then confirm aftercare and likely retention for the proposed method."
     }
   ]
 }

@@ -308,6 +308,33 @@ def work_figure(record, lang, css=''):
 def case_pair(lang):
     return '<div class="case-pair">'+''.join(work_figure(r,lang,'case-item') for r in selection('featured'))+'</div>'
 
+# Approved same-topic links from the 2026-12-06 GEO Build contract.
+# Use slugs rather than paths so the English guide keeps its existing URL.
+ARTICLE_RELATED = {
+    'wild-brow-methods': ('hand-vs-machine', 'instrument-vs-dual', 'wild-brow-how-to-choose'),
+    'hand-vs-machine': ('wild-brow-methods', 'instrument-vs-dual', 'how-long-lasts'),
+    'instrument-vs-dual': ('wild-brow-methods', 'hand-vs-machine', 'wild-brow-9-steps'),
+    'wild-brow-9-steps': ('wild-brow-how-to-choose', 'what-we-do', 'instrument-vs-dual'),
+    'wild-brow-how-to-choose': ('wild-brow-methods', 'sparse-brow', 'sparse-brow-types'),
+    'sparse-brow': ('sparse-brow-types', 'wild-brow-how-to-choose', 'men-brow'),
+    'sparse-brow-types': ('sparse-brow', 'old-brow-color', 'wild-brow-how-to-choose'),
+    'old-brow-color': ('sparse-brow-types', 'how-long-lasts', 'faq-long'),
+    'men-brow': ('sparse-brow', 'instrument-vs-dual', 'first-month'),
+    'first-month': ('how-long-lasts', 'faq-long', 'hand-vs-machine'),
+    'how-long-lasts': ('first-month', 'old-brow-color', 'faq-long'),
+    'faq-long': ('first-month', 'how-long-lasts', 'where-to-go'),
+    'lip-projects': ('lip-recovery', 'philtrum', 'eyeline'),
+    'lip-recovery': ('lip-projects', 'philtrum', 'first-month'),
+    'philtrum': ('lip-projects', 'lip-recovery', 'what-we-do'),
+    'eyeline': ('hairline', 'lip-projects', 'eyebrow-tattoo-shanghai-guide'),
+    'hairline': ('eyeline', 'men-brow', 'eyebrow-tattoo-shanghai-guide'),
+    'eyebrow-tattoo-shanghai-guide': ('where-to-go', 'who-does-it', 'what-we-do'),
+    'where-to-go': ('eyebrow-tattoo-shanghai-guide', 'who-does-it', 'faq-long'),
+    'who-does-it': ('what-we-do', 'eyebrow-tattoo-shanghai-guide', 'where-to-go'),
+    'what-we-do': ('who-does-it', 'wild-brow-9-steps', 'philtrum'),
+}
+
+
 SERVICE_ARTICLE_LINKS = {
     'single': ('hand-vs-machine', '手工与单仪器野生眉怎么区分', 'Compare manual and single-instrument brows'),
     'dual': ('instrument-vs-dual', '看单仪器与双仪器的区别', 'Compare single and dual instruments'),
@@ -477,6 +504,16 @@ def article_paragraphs(value, css=''):
     return ''.join(paragraphs)
 
 
+def related_articles(slug, lang):
+    titles = {article['slug']: article['title'][lang] for article in ARTICLES}
+    links = ''.join(f'<a href="{article_route(related,lang)}">{e(titles[related])}</a>'
+                    for related in ARTICLE_RELATED.get(slug, ()))
+    return (f'<nav class="article-related" aria-label="{text("相关阅读","Related reading",lang)}">'
+            + links
+            + f'<a href="{route("works.html",lang)}">{text("看真实作品","See the work",lang)}</a>'
+            + f'<a href="{route("area.html",lang)}">{text("到店设计与预约","Consultation and arrival",lang)}</a></nav>')
+
+
 def article_body(a,lang):
     illustrated=a['slug']=='wild-brow-9-steps'
     lead=article_paragraphs(a['intro'][lang],'article-lead') if illustrated else '<p class="article-lead">'+e(a['intro'][lang])+'</p>'
@@ -494,21 +531,27 @@ def article_body(a,lang):
         else:
             body+=f'<p>{e(s[2+lang])}</p>'
             if picture:
-                body+=f'<figure>{image(picture,title)}<figcaption>{e(title)}</figcaption></figure>'
+                alt = a['section_image_alts'][i-1][lang] or title
+                caption = a['section_image_captions'][i-1][lang] or title
+                body+=f'<figure>{image(picture,alt)}<figcaption>{e(caption)}</figcaption></figure>'
         case_photo=a['section_case_photos_zh'][i-1]
         if not lang and case_photo.get('image'):
             credit=f'<a class="text-link" href="{e(case_photo["source_url"])}">{e(case_photo["source_label"])}</a>'
             body+=f'<figure>{image(case_photo["image"],case_photo["alt"])}<figcaption>作品图片取自{credit}。</figcaption></figure>'
         body+='</section>'
     body+=comparison_table(a['slug'],lang)
-    body+=f'<nav class="article-related" aria-label="{text("相关阅读","Related reading",lang)}"><a href="{route("works.html",lang)}">{text("看真实作品","See the work",lang)}</a><a href="{route("wild-brow.html",lang)}">{text("比较野生眉做法","Compare brow methods",lang)}</a><a href="{route("area.html",lang)}">{text("到店设计与预约","Consultation and arrival",lang)}</a></nav></div></article>'
+    if a['slug']=='wild-brow-methods':
+        # Keep a contextual path to the service comparison hub after removing
+        # the generic cross-topic link from the shared related-reading block.
+        body+=f'<p><a class="text-link" href="{route("wild-brow.html",lang)}">{text("比较野生眉做法","Compare brow methods",lang)}</a></p>'
+    body+=related_articles(a['slug'],lang)+'</div></article>'
     return body,[]
 
 GENERATED=[]
 
 def update_machine_readable():
     def save(path,data):
-        (ROOT/path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        (ROOT/path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     summary=json.loads((ROOT/'ai/summary.json').read_text(encoding='utf-8'))
     summary['description']=BUSINESS['description']
     philosophy=design_philosophy(0)
@@ -595,7 +638,7 @@ Full design approach: {BASE}/en/about.html
 
 Updated: {DATE}
 '''
-    (ROOT/'llms.txt').write_text(llms,encoding='utf-8')
+    (ROOT/'llms.txt').write_text(llms,encoding='utf-8',newline='\n')
     ai_notes=ROOT/'.well-known/ai.txt'
     notes=ai_notes.read_text(encoding='utf-8')
     notes=re.sub(r'# 更新：.*', '# 更新：'+DATE,notes)
@@ -605,7 +648,7 @@ Updated: {DATE}
     notes=re.sub(r'^(?:Design-Approach(?:-English)?:|# 设计理念：).*\n?', '', notes, flags=re.M)
     notes=notes.rstrip()+'\n\nDesign-Approach: '+BASE+'/about.html\nDesign-Approach-English: '+BASE+'/en/about.html\n# 设计理念：'+STUDIO['philosophy_summary']+'\n'
     if 'English:' not in notes: notes+='\nEnglish: '+BASE+'/en/\nEnglish-Summary: '+BASE+'/ai/en.json\n'
-    ai_notes.write_text(notes,encoding='utf-8')
+    ai_notes.write_text(notes,encoding='utf-8',newline='\n')
     feed=ROOT/'feed.xml'
     tree=ET.parse(feed)
     for item in tree.getroot().iter('item'):
@@ -616,7 +659,8 @@ Updated: {DATE}
                     node=item.find(tag)
                     if node is None: node=ET.SubElement(item,tag)
                     node.text=value
-    ET.indent(tree,space='  ');tree.write(feed,encoding='utf-8',xml_declaration=True)
+    ET.indent(tree,space='  ')
+    feed.write_bytes(ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True))
 
 def page_title_tag(title, lang):
     if not lang:
@@ -683,13 +727,17 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
         page['mainEntityOfPage']=canonical
         if article_data['slug']=='wild-brow-9-steps':
             page['articleBody']='\n\n'.join([article_data['intro'][lang]]+[section[lang]+'\n'+section[2+lang].replace('**','') for section in article_data['sections']])
-            page['image']=[BASE+src for src in article_data['section_images'] if src]
+        article_images=[BASE+src for src in article_data['section_images'] if src]
+        if article_images:
+            page['image']=article_images
     schemas.append(page)
     if article_data and article_data['slug']=='wild-brow-9-steps':
         schemas.append({'@context':'https://schema.org','@type':'HowTo','name':title,'description':description,'inLanguage':'en' if lang else 'zh-CN','image':BASE+article_data['section_images'][0],'step':[{'@type':'HowToStep','position':i,'name':s[lang],'text':s[2+lang],'url':canonical+f'#section-{i}','image':BASE+article_data['section_images'][i-1]} for i,s in enumerate(article_data['sections'],1) if article_data['section_images'][i-1]]})
     crumbs=[{'@type':'ListItem','position':1,'name':text('首页','Home',lang),'item':BASE+route('home',lang)}]
     if key!='home':
-        crumbs.append({'@type':'ListItem','position':2,'name':title,'item':canonical})
+        if article_data:
+            crumbs.append({'@type':'ListItem','position':2,'name':text('专业知识','Journal',lang),'item':BASE+route('posts',lang)})
+        crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':title,'item':canonical})
         schemas.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':crumbs})
     if faq_data:
         schemas.append({'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q[lang],'acceptedAnswer':{'@type':'Answer','text':q[2+lang]}} for q in faq_data]})
@@ -752,8 +800,9 @@ def build():
         modified=node.find('{'+ns+'}lastmod')
         if modified is None:modified=ET.SubElement(node,'{'+ns+'}lastmod')
         modified.text=DATE
-    ET.indent(tree,space='  ');tree.write(sitemap,encoding='utf-8',xml_declaration=True)
-    (ROOT/'content/brand/routes.json').write_text(json.dumps(GENERATED,indent=2)+'\n',encoding='utf-8')
+    ET.indent(tree,space='  ')
+    sitemap.write_bytes(ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True))
+    (ROOT/'content/brand/routes.json').write_text(json.dumps(GENERATED,indent=2)+'\n',encoding='utf-8',newline='\n')
     update_machine_readable()
     (ROOT/'admin/release.json').write_text(json.dumps(release_metadata(),indent=2)+'\n',encoding='utf-8')
     print(f'Built {len(GENERATED)} static pages; existing sitemap URLs retained.')

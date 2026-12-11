@@ -38,6 +38,7 @@ def disk(path):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--url')
+    parser.add_argument('--baseline-ref', default='d75e0d9', help='Sitemap baseline Git ref (default: original release history; use a verified local release ref for shallow-clone checks)')
     args=parser.parse_args()
     routes=json.loads((ROOT/'content/brand/routes.json').read_text(encoding='utf-8'))
     sources={route:disk(route).read_text(encoding='utf-8') for route in routes}
@@ -125,7 +126,7 @@ def main():
         collection=next(s for s in schemas if s['@type']=='CollectionPage')
         actual=[i['item']['contentUrl'].removeprefix(BASE) for i in collection['mainEntity']['itemListElement']]
         check(Counter(actual)==Counter(published),route+' work schema mismatch')
-    before_sitemap=subprocess.check_output(['git','show','d75e0d9:sitemap.xml'],cwd=ROOT).decode('utf-8')
+    before_sitemap=subprocess.check_output(['git','show',args.baseline_ref+':sitemap.xml'],cwd=ROOT).decode('utf-8')
     namespace={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
     old={n.text for n in ET.fromstring(before_sitemap).findall('.//s:loc',namespace)}
     new={n.text for n in ET.parse(ROOT/'sitemap.xml').findall('.//s:loc',namespace)}
@@ -142,7 +143,7 @@ def main():
                 return {'path':route,'status':response.status,'size':len(response.read()),'noindex':response.headers.get('X-Robots-Tag')}
         with ThreadPoolExecutor(max_workers=6) as pool:http=list(pool.map(fetch,routes))
         check(all(r['status']==200 for r in http),'HTTP route failure')
-    result={'status':'FAIL' if errors else 'PASS','pages':len(routes),'local_links_and_assets':links_checked,'json_ld_blocks':json_count,'faq_matches':faq_count,'published_work_records':len(published),'private_records_excluded':len(private),'existing_sitemap_urls_preserved':len(old),'http_pages':len(http),'errors':errors,'http':http}
+    result={'status':'FAIL' if errors else 'PASS','pages':len(routes),'local_links_and_assets':links_checked,'json_ld_blocks':json_count,'faq_matches':faq_count,'published_work_records':len(published),'private_records_excluded':len(private),'sitemap_baseline_ref':args.baseline_ref,'existing_sitemap_urls_preserved':len(old),'http_pages':len(http),'errors':errors,'http':http}
     print(json.dumps(result,ensure_ascii=False,indent=2))
     return 1 if errors else 0
 
