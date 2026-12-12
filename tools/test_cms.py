@@ -267,6 +267,67 @@ class ContentFlow(unittest.TestCase):
                     self.assertEqual([item['name'] for item in crumbs[0]][:2],[home_name,heading])
                     self.assertEqual(crumbs[0][-1]['name'],next(s['headline'] for s in schemas if s['@type']=='Article'))
 
+    def test_typesetting_across_templates(self):
+        self.build()
+        for path, css, value in [
+            ('posts/index.html', 'day-count', '3 天'),
+            ('index.html', 'day-count', '7天'),
+            ('posts/wild-brow-methods.html', 'day-count', '7天'),
+            ('price.html', 'day-count', '7天'),
+            ('wild-brow.html', 'day-count', '7天'),
+            ('posts/sparse-brow-types.html', 'measure', '30–45分钟'),
+            ('en/posts/lip-projects.html', 'day-count', '~3 days'),
+            ('en/posts/hand-vs-machine.html', 'day-count', '1–2 days'),
+            ('en/posts/faq-long.html', 'day-count', '~7 days'),
+            ('area.html', 'measure', '300米'),
+            ('en/area.html', 'measure', '+86 192 8218 2068'),
+        ]:
+            with self.subTest(path=path):
+                main = self.source(path).split('<main id="main">')[1].split('</main>')[0]
+                token = f'<span class="{css}">{value}</span>'
+                self.assertIn(token, main)
+                self.assertNotIn(value, main.replace(token, ''))
+        routes = json.loads(self.source('content/brand/routes.json'))
+        for url in routes:
+            source = self.source(url[1:] + ('index.html' if url.endswith('/') else ''))
+            head, body = source.split('</head>')
+            self.assertNotRegex(head, r'<span class="(?:measure|day-count)">')
+            self.assertNotRegex(body, r'<span class="(?:measure|day-count)">[^<]*<span')
+            self.assertIn('class="measure">10:00–20:00</span>', body)
+
+    def test_aftercare_and_portfolio_tables_and_contextual_links(self):
+        self.build()
+        expected = {'first-month': 3, 'lip-recovery': 2, 'who-does-it': 3}
+        for prefix, suffix in (('posts/', ''), ('en/posts/', '_en')):
+            for slug, count in expected.items():
+                with self.subTest(prefix=prefix, slug=slug):
+                    article = json.loads(self.source('content/articles/'+slug+'.json'))
+                    source = self.source(prefix+slug+'.html')
+                    body = source.split('<div class="article-body">', 1)[1].split('<nav class="article-related"', 1)[0]
+                    self.assertEqual(body.count('<table '), 1)
+                    self.assertRegex(body, r'<caption>[^<]+</caption>')
+                    self.assertEqual(body.count('<th scope="col">'), 3)
+                    rows = re.findall(r'<tr><th scope="row">(.*?)</tr>', body)
+                    self.assertEqual(len(rows), count)
+                    for row in rows:
+                        self.assertEqual(row.count('<td>'), 2)
+                    if slug == 'first-month':
+                        self.assertEqual(rows[0].count('class="day-count"'), 2)
+                    if slug == 'lip-recovery':
+                        self.assertEqual(rows[0].count('class="day-count"'), 1)
+                        self.assertNotRegex(rows[1], r'\d|three days')
+                    paragraphs = re.findall(r'<p>(.*?)</p>', body, re.S)
+                    self.assertEqual([html.unescape(re.sub(r'<[^>]+>', '', p)) for p in paragraphs],
+                                     [s['description'+suffix] for s in article['sections']])
+                    self.assertCountEqual(re.findall(r'<a href="([^"]+)">', body),
+                                          ['/'+prefix+s+'.html' for s in expected if s != slug])
+                    self.assertNotIn('**', body)
+                    if slug != 'who-does-it':
+                        advice = [p for p in paragraphs if ('medical care' if suffix else '及时就医') in p]
+                        self.assertEqual(len(advice), 1)
+                        self.assertIn('Do not wait' if suffix else '不用等工作室回复', advice[0])
+                        self.assertNotIn('<a ', advice[0])
+
     def test_article_media_alt_caption_and_schema_follow_cms(self):
         path=self.root/'content/articles/wild-brow-methods.json'
         original=path.read_bytes()

@@ -2,32 +2,32 @@
   "slug": "first-month",
   "title": "野生眉做完第一个月，需要观察什么",
   "title_en": "What to observe during the first month",
-  "intro": "做完野生眉的头一个月里，颜色明暗、线条边缘和皮肤触感都会经过自然稳定期。把项目规则和日常观察分开看，心里才不会慌。",
-  "intro_en": "During the first month after hair-stroke brows, apparent darkness, crispness and skin texture gradually settle. Knowing which rules belong to your specific method keeps aftercare calm.",
+  "intro": "做完野生眉，眉尾看着比当天浅，不必急着补色。等眉部状态稳定后，在相近的光线下看看眉腰到眉尾有没有断开。若红肿加重、持续疼痛或有异常渗出，请及时就医，不用等工作室回复。",
+  "intro_en": "A lighter brow tail alone is no reason to rush into a touch-up. Once the skin has settled, check for gaps in similar light. If redness or swelling worsens, pain persists or you notice unusual discharge, seek prompt medical care. Do not wait for the studio to reply.",
   "sections": [
     {
-      "title": "仪器野生眉 vs 手工野生眉：头一周安排完全不同",
-      "title_en": "Instrument vs manual brows: week-one care differs completely",
-      "description": "画派仪器野生眉、画派双仪器初绒野生眉属于没有尴尬期的项目，操作当天即可正常碰水洗脸、护肤化妆；而手工野生眉有结痂期和尴尬期，做完前一周颜色可能会显得偏深，前1–2天尤其需要注意按交代护理，整体恢复期通常参考约7天。千万不要把不同做法的碰水或护理时间混着照搬。",
-      "description_en": "Huapai single- and dual-instrument brows avoid an awkward heavy-scabbing stage and allow normal face washing the same day. Manual brows involve a scabbing phase, often looking darker in week one with extra care in the first 1–2 days and an approximate 7-day healing guide. Never borrow another method’s timeline."
+      "title": "做完当天能洗脸吗？",
+      "title_en": "Can I wash my face the same day?",
+      "description": "按工作室的项目说明，做画派仪器野生眉或画派双仪器初绒野生眉，当天可以洗脸。这两种仪器眉没有结痂期，具体怎么清洁，按这次的护理说明来。手工野生眉有结痂期，别照搬仪器眉的洗脸安排。眉毛和嘴唇也要分开护理，扩唇和改乌唇的恢复时间另有说明。",
+      "description_en": "Our studio’s guidance for Huapai single-instrument and dual-instrument layered hair-stroke brows allows face washing on the day of your appointment. We describe both methods as having no scabbing phase. Follow the cleansing instructions for your session. Manual brows do scab, so the same washing advice does not apply. Lips need their own aftercare. Recovery times for lip contouring and dark-lip correction are covered separately."
     },
     {
-      "title": "中间可能出现反色偏淡或轻微脱屑，切忌用手抠",
-      "title_en": "Temporary lightness or mild flaking: never pick the skin",
-      "description": "无论哪种方式，表层角质更新和轻微表面代谢期间，你可能会觉得某几天线条变浅了、局部有细微皮屑或不像刚出工作室那么锋利。这是角质层包裹和正常代谢的过渡表现，绝对不能手痒去撕扯或揉搓，以免连带把表浅层的色素一起蹭掉。",
-      "description_en": "As surface skin renews, strokes can temporarily look softer or show light flaking. Never rub or pick at the area, as pulling off dry skin early can lift superficial pigment prematurely."
+      "title": "眉尾浅了一点，还是中间空了一截？",
+      "title_en": "Is the tail lighter, or is there a gap?",
+      "description": "照镜子时，沿着眉腰往眉尾看。如果一根根线条还能顺着原来的眉毛接下去，整段颜色淡了一点，和眉腰末端突然空出一截，是两种情况。可以在正脸照上圈出拿不准的位置。局部有起皮时，不要用手抠、撕或来回揉搓。",
+      "description_en": "In the mirror, follow the strokes from the middle of the brow towards the tail. Do they still blend into your own hairs along the whole stretch, just a little lighter? Or can you see a break where the tail begins? Mark the spot on a front-facing photo if you’re unsure. If the skin flakes, avoid picking, peeling or rubbing it."
     },
     {
-      "title": "清洁、修复包与异常情况判断",
-      "title_en": "Cleansing, the aftercare kit and when to contact us",
-      "description": "操作结束工作室都会赠送配套修复包，按照乐乐老师当天针对你所选项目的交代使用即可；平时洗脸避开强力搓洗、暂停在眉部刷酸或使用高浓度美白去角质产品。如果在恢复期感到明显红肿加重、持续疼痛或异常渗出，不要自行涂抹杂乱药膏，第一时间联系老师沟通，必要时前往正规医疗机构评估。",
-      "description_en": "Every client receives an aftercare kit with instructions tailored to their procedure; avoid harsh scrubbing, exfoliating acids or active brightening products directly over the brows. If marked redness, persistent discomfort or unusual changes occur, contact the studio promptly and seek medical evaluation when appropriate."
+      "title": "哪些情况需要及时就医？",
+      "title_en": "When to seek medical care",
+      "description": "纹眉后如果红肿加重、疼痛持续或有异常渗出，请及时就医，不用等工作室回复。即使还没到原本打算复看眉色的日子，也别等到那天。工作室不通过照片诊断。",
+      "description_en": "If redness or swelling gets worse, pain continues or you notice unusual discharge after brow tattooing, seek prompt medical care. Do not wait for a studio reply or a planned colour review. The studio does not diagnose symptoms from photos."
     },
     {
-      "title": "一个月后稳定复看与一年内补色衔接",
-      "title_en": "Reviewing settled colour and scheduling your touch-up",
-      "description": "通常等皮肤完全稳定、表层返色清楚后再来看整体浓淡和线条连贯度，这时候判断需不需要微调最准确。如局部希望再稍加深一点，或某个眉尾断点想衔接得更满，利用一年内免费补色权益预约复看微调，比刚做完就急于加浓更稳妥。",
-      "description_en": "Once surface renewal settles, overall tone and line continuity become clear enough for an objective check. Use your one-year free touch-up to refine minor gaps or density safely after healing stabilises."
+      "title": "满一个月就要补色吗？",
+      "title_en": "Is a touch-up due at one month?",
+      "description": "满一个月并不代表该补色了。眉部状态稳定后，拿两张标好日期的正脸照，在相近的光线和角度下对照同一侧眉尾。如果每次都在同一个地方看见空隙，复看时可以具体讨论这一小段要不要补，眉头和眉腰未必都要加深。拿网上的作品作参考时，记得核对作品由谁操作、照片是哪天拍的。",
+      "description_en": "A month is not a deadline for a touch-up. Once the skin has settled, compare the same brow tail in two dated, front-facing photos taken in similar light and from similar angles. If the same gap shows up in both, discuss that spot at your review. You may not need any extra colour at the front or middle of the brow. For examples you find online, check who did the work and when the photos were taken."
     }
   ]
 }

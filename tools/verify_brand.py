@@ -97,7 +97,12 @@ def main():
                 questions=[(q['name'],q['acceptedAnswer']['text']) for q in schema['mainEntity']]
                 rendered=re.findall(r'<details class="faq"[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>',source,re.S)
                 import html
-                check(questions==[(html.unescape(q),html.unescape(a)) for q,a in rendered],route+' FAQ mismatch')
+                # Only remove our presentation wrappers, retaining every visible
+                # character. Unknown markup must still fail the equality check.
+                def faq_text(value):
+                    plain = re.sub(r'<span class="(?:measure|day-count)">([^<>]+)</span>', r'\1', value)
+                    return html.unescape(plain)
+                check(questions==[(faq_text(q),faq_text(a)) for q,a in rendered],route+' FAQ mismatch')
                 faq_count+=len(questions)
             if schema.get('@type') in ('LocalBusiness','BeautySalon'):
                 check(schema['telephone']=='19282182068' and schema['url']==BASE+'/',route+' business identity')

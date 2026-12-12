@@ -349,9 +349,102 @@ SERVICE_ARTICLE_LINKS = {
 }
 
 
+# These narrow three-column tables are readable on a phone without panning.
+# Keep the existing wide comparison matrices on other pages unchanged.
+READING_TABLES = {
+    'first-month': (
+        ('野生眉首月：护理、颜色和复看', 'Hair-stroke brows: the first month'),
+        [('项目或阶段', 'Method or stage'), ('观察什么', 'What to expect'), ('时间怎么理解', 'What the timing means')],
+        [
+            [('手工野生眉', 'Manual brows'),
+             ('有结痂期。前 1–2 天尤其注意按当次说明护理，第一周颜色可能偏深。', 'Expect scabbing. Take extra care to follow your instructions for the first 1–2 days. Colour may look darker in the first week.'),
+             ('工作室给出的恢复参考是约 7 天，因人而异，不是补色日期。', 'The studio estimates about 7 days for recovery. This varies and does not set a touch-up date.')],
+            [('画派仪器野生眉、画派双仪器初绒野生眉', 'Huapai single-instrument and dual-instrument layered brows'),
+             ('按工作室说明，这两种仪器眉没有结痂期。清洁按当次说明来。', 'The studio describes these two methods as having no scabbing phase. Follow your cleansing instructions.'),
+             ('每个人当天的眉色可能不同。这条说明仅适用于这两种仪器眉。', 'Colour can vary on the day. This guidance applies only to these two brow methods.')],
+            [('眉部稳定后', 'Once the skin settles'),
+             ('在相近光线下比较眉腰和眉尾，分清整段偏浅和局部断开。', 'In similar light, check whether the tail is lighter throughout or has a gap.'),
+             ('照片没标拍摄日期，单凭它看不出恢复用了多久。', 'An undated photo cannot tell you how long recovery took.')],
+        ],
+    ),
+    'lip-recovery': (
+        ('扩唇和改乌唇：恢复时间与复看', 'Lip pigmentation: recovery and review'),
+        [('项目', 'Procedure'), ('恢复参考', 'Recovery guide'), ('复看时注意什么', 'What to check')],
+        [
+            [('扩唇（唇形调整）', 'Lip contouring'),
+             ('有结痂期。工作室的恢复参考约为 3 天，因人而异。', 'Scabbing occurs. The studio estimates about 3 days for recovery. Timing varies.'),
+             ('唇部稳定后看唇缘衔接。何时恢复唇妆要看个人情况。', 'Check the outline once the lips settle. When to resume lip makeup varies.')],
+            [('改乌唇', 'Dark-lip correction'),
+             ('有结痂期。恢复时间因人而异，不预设天数或操作次数。', 'Scabbing occurs. Recovery time and the number of sessions vary.'),
+             ('单张近照看不出唇色变化。比较同一位置时要核对拍摄时间。', 'One close-up does not show a change in colour. Compare dated photos of the same area.')],
+        ],
+    ),
+    'who-does-it': (
+        ('看纹绣作品时，哪些信息要另问？', 'What a portfolio can show and what to ask'),
+        [('材料', 'Example'), ('图里能看到', 'What you can see'), ('还要核对', 'What to check')],
+        [
+            [('正脸和局部照', 'Full face and detail'),
+             ('眉尾与眼尾的相对位置，以及线条之间的空隙。', 'Where the tail ends relative to the eye, and the spaces between strokes.'),
+             ('是不是同一组作品？画眉形和实际操作的是同一人吗？', 'Do both shots show the same brows? Did the same artist design and tattoo them?')],
+            [('近照和图注', 'Photo and caption'),
+             ('如果标了拍摄阶段，可以看当时的颜色。', 'Colour at the stage given in the caption, if specified.'),
+             ('操作后隔了多久拍的？时间不明，别据此推断长期留色。', 'How long after the session? Without that interval, you cannot judge long-term retention.')],
+            [('纸上示意', 'Drawing on paper'),
+             ('眉峰前后，线条怎样转向。', 'How strokes change direction around the arch.'),
+             ('纸上示意不是真人实拍。要看恢复变化，请对照同一个人不同日期的实拍照。', 'A drawing is not a client photo. To see healing over time, ask for dated photos of the same person.')],
+        ],
+    ),
+}
+
+# Group short, visible quantities only. The generator escapes CMS values before
+# this step; never run it on attributes, scripts, metadata or the feed.
+QUANTITY = re.compile(
+    r'\+86[ ]?\d{3} ?\d{4} ?\d{4}(?!\d)'
+    r'|\d{1,2}:\d{2}(?:[–—~至-]\d{1,2}:\d{2})?'
+    r'|[~≈]?\d+(?:\.\d+)?(?: *(?:[–—~至到-]|to) *\d+(?:\.\d+)?)? *'
+    r'(?:个?月|年|周|天|日|小时|分钟|分米|毫米|厘米|米|岁|次|组|步|号口|号线?|弄|室|[%％]'
+    r'|(?:days?|months?|weeks?|years?|hours?|minutes?|mins?|metres?|meters?|mm|cm|m)\b)'
+    r'|\d+ *[–—~-] *\d+', re.I)
+
+
+def group_quantities(markup):
+    def wrap(match):
+        value = match.group()
+        css = 'day-count' if value.endswith('天') or value.lower().endswith((' day', ' days')) else 'measure'
+        return f'<span class="{css}">{value}</span>'
+
+    # Only process visible text runs inside the selected block templates.
+    def block(match):
+        return re.sub(r'(?<=>)[^<]+(?=<)', lambda m: QUANTITY.sub(wrap, m.group()), match.group())
+
+    return re.sub(r'<(p|td|address|h2|h3)\b[^>]*>.*?</\1>', block, markup, flags=re.S)
+
+
+READING_STYLE = '''<style>
+.article-body .compare-table { min-width: 0; table-layout: fixed; overflow-wrap: anywhere; }
+.article-body .compare-table tr > :first-child { width: 28%; white-space: normal; }
+.article-body .table-wrap { margin-bottom: 36px; }
+.article-body section a { text-decoration: underline; text-underline-offset: .2em; }
+.article-body .compare-table .day-count { white-space: nowrap; }
+@media (max-width: 600px) {
+  .article-body .compare-table :is(th,td) { padding: 10px 7px; line-height: 1.55; text-wrap: pretty; }
+  .article-body .compare-table th { text-wrap: balance; }
+  .article-body .compare-table caption { padding: 12px 8px; font-size: 16px; }
+}
+@media (max-width: 480px) {
+  /* Let intrinsic word widths share the available space instead of forcing
+     a long English label into the same 28% track on every phone. */
+  html[lang=en] .article-body .compare-table { table-layout: auto; overflow-wrap: normal; }
+  html[lang=en] .article-body .compare-table tr > :first-child { width: auto; }
+  html[lang=en] .article-body .compare-table :is(th,td) { padding-inline: clamp(4px, 5vw - 12px, 7px); }
+}
+</style>'''
+
+
 def comparison_table(kind, lang):
     """Build semantic comparison tables for RAG/SEO extraction from verified facts."""
     specs = {
+        **READING_TABLES,
         'methods': (
             ('三种野生眉做法对比', 'Comparison of the three hair-stroke brow approaches'),
             [('做法 / 项目', 'Method / Service'), ('操作工具', 'Tools'), ('线条组织', 'Stroke structure'), ('适合基础与留色参考', 'Suitability & typical retention')],
@@ -514,6 +607,34 @@ def related_articles(slug, lang):
             + f'<a href="{route("area.html",lang)}">{text("到店设计与预约","Consultation and arrival",lang)}</a></nav>')
 
 
+# Link only the approved phrases in plain CMS text. Match before escaping,
+# not on HTML, and keep the destination independent of the section order.
+ARTICLE_PHRASES = {
+    'first-month': (
+        ('lip-recovery', '扩唇和改乌唇的恢复时间', 'Recovery times for lip contouring and dark-lip correction'),
+        ('who-does-it', '核对作品由谁操作、照片是哪天拍的', 'check who did the work and when the photos were taken'),
+    ),
+    'lip-recovery': (
+        ('first-month', '野生眉的护理安排', 'brow aftercare'),
+        ('who-does-it', '核对作品作者和拍摄时间', 'check who did the work and when each photo was taken'),
+    ),
+    'who-does-it': (
+        ('first-month', '眉毛什么时候再看颜色', 'When to reassess brow colour'),
+        ('lip-recovery', '纹唇后怎么比较唇色', 'compare lip colour during recovery'),
+    ),
+}
+
+
+def article_prose(slug, value, lang):
+    links = {text(zh, en, lang): article_route(target, lang)
+             for target, zh, en in ARTICLE_PHRASES.get(slug, ())}
+    if not links:
+        return e(value)
+    parts = re.split('(' + '|'.join(map(re.escape, links)) + ')', value)
+    return ''.join(f'<a href="{e(links[part])}">{e(part)}</a>' if part in links else e(part)
+                   for part in parts)
+
+
 def article_body(a,lang):
     illustrated=a['slug']=='wild-brow-9-steps'
     lead=article_paragraphs(a['intro'][lang],'article-lead') if illustrated else '<p class="article-lead">'+e(a['intro'][lang])+'</p>'
@@ -529,7 +650,7 @@ def article_body(a,lang):
                 body+=f'<figure><a href="{e(picture)}" data-image>{image(picture,alt)}</a></figure>'
             body+=article_paragraphs(s[2+lang])
         else:
-            body+=f'<p>{e(s[2+lang])}</p>'
+            body+=f'<p>{article_prose(a["slug"],s[2+lang],lang)}</p>'
             if picture:
                 alt = a['section_image_alts'][i-1][lang] or title
                 caption = a['section_image_captions'][i-1][lang] or title
@@ -760,10 +881,10 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
 <meta name="theme-color" content="#f5f3ed"><meta name="color-scheme" content="light">
 <link rel="stylesheet" href="/assets/brand-home.css"><link rel="stylesheet" href="/assets/brand-stage2.css">{'<link rel="stylesheet" href="/assets/article-gallery.css">' if article_gallery else ''}
 {('<link rel="preload" as="image" href="'+e(HOME['hero_image'])+'">') if key=='home' and HOME.get('hero_image') else ''}
-{structured}
+{READING_STYLE if article_data and article_data['slug'] in READING_TABLES else ''}{structured}
 </head><body class="{'home-page' if key=='home' else 'inner-page'}">
 {header(key,lang)}
-<main id="main">{legacy}{body}{contact(lang)}</main>
+<main id="main">{legacy}{group_quantities(body + contact(lang))}</main>
 {footer(lang,article_gallery)}{'<script src="/assets/article-gallery.js" defer></script>' if article_gallery else ''}
 </body></html>
 '''

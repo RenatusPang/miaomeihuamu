@@ -2,32 +2,32 @@
   "slug": "lip-recovery",
   "title": "纹唇恢复与日常护理，需要确认什么",
   "title_en": "Lip pigmentation: recovery and everyday care",
-  "intro": "扩唇和改乌唇做完后，都要经过表面结痂、脱痂返色到逐步稳定的过程。不要直接套用别人的第几天日程，按本次实际项目和自身状态来护理最稳妥。",
-  "intro_en": "Both lip-contour and dark-lip work progress through initial saturation, surface flaking and gradual tone settling. Follow service-specific instructions rather than copying someone else’s day-by-day calendar.",
+  "intro": "扩唇和改乌唇都有结痂期。按工作室经验，扩唇恢复约 3 天，改乌唇没有统一的恢复天数。刚脱痂时的深浅不足以判断是否要补色。若红肿持续不退或明显不适，请及时就医，不用等工作室回复。",
+  "intro_en": "Both lip procedures involve scabbing. We estimate about three days for recovery after lip contouring. Dark-lip correction has no fixed timeline. Don’t decide on touch-ups just after scabs fall off. For persistent redness, swelling or marked discomfort, seek prompt medical care without waiting for our reply.",
   "sections": [
     {
-      "title": "头几天为什么看起来比预期深，怎么对待表皮结痂",
-      "title_en": "Why colour looks stronger initially and how to treat flaking skin",
-      "description": "刚做完唇部项目时，表层色素与轻微收干表皮叠在一起，视觉上会比最终稳定后明显不少。接着进入结痂期（扩唇通常约3天恢复参考，改乌唇因底色与肤质差异不预设固定天数），脱痂期间最重要的是**绝对不要用手撕剥起皮**——必须让皮屑在滋润状态下自己掉干净，强行撕扯容易把下面刚挂住的色素一并带走或造成局部不匀。",
-      "description_en": "Fresh pigment plus initial dryness can make lips appear darker than their settled tone. As flaking begins—roughly three days as a guide for contour work, and individually variable for dark-lip correction—never pull or peel loose skin; letting it shed naturally with gentle moisture prevents patchy colour loss."
+      "title": "唇边有一点翘皮，要撕掉吗？",
+      "title_en": "Should I pull off a loose flake?",
+      "description": "不要用手撕。哪怕只有唇角一小片翘起来，也让它自行脱落。照镜子时，如果一边还盖着痂，另一边已经脱痂，这两处的颜色暂时不适合直接比较。先别凭这点色差决定补哪一边。",
+      "description_en": "Leave loose skin to come away on its own, even if only a small flake has lifted at the corner of your mouth. A patch still covered by a scab and one that has just shed it are at different stages. It’s too early to decide that the lighter patch needs a touch-up."
     },
     {
-      "title": "饮水、餐食、清洁与涂口红怎么逐步恢复",
-      "title_en": "Hydration, meals, cleansing and returning to lipstick",
-      "description": "唇部日常高频接触水分与食物，操作完按老师当日示范的清洁、涂抹专用修复膏频率来做即可；刚做完阶段注意避免辛辣滚烫、过咸汤汁长时间浸泡表皮，洁面时避开强力磨砂或刺激性洗面奶扫过唇缘。至于什么时候可以恢复涂平时口红、润唇膏或剧烈运动出汗，应结合自己脱痂后的实际闭合情况向乐乐老师确认，不承诺做完马上毫无影响。",
-      "description_en": "Because lips face frequent contact with food and water, follow your aftercare ointment and gentle cleansing routine closely. Avoid piping-hot, very spicy or overly salty meals early on, and confirm with Lele when everyday lipstick or heavy workouts fit your actual healing stage."
+      "title": "什么时候可以恢复涂口红？",
+      "title_en": "When can I wear lipstick again?",
+      "description": "扩唇约 3 天是工作室给出的恢复参考，到了第三天，唇缘如果还在起皮，别把日历上的日期当成恢复涂口红的依据。日常怎么清洁、什么时候可以化唇妆，要结合唇部实际状态和这次的护理说明。即使同一天做了眉毛和嘴唇，野生眉的护理安排也只适用于眉部。",
+      "description_en": "The studio’s estimate of about three days for recovery after lip contouring does not set a date for wearing lipstick again. If the edge is still peeling on day three, the calendar alone tells you very little. Follow your aftercare instructions for cleansing and lip makeup, taking the condition of your lips into account. Even if you had both treatments on the same day, brow aftercare applies only to your brows."
     },
     {
-      "title": "返色期的明暗波动：为什么不能靠刚脱痂那天定结论",
-      "title_en": "Tone shifts after flaking: why day-four photos do not tell the whole story",
-      "description": "刚脱痂的那两天，唇面往往处于角质更新过渡期，尤其改乌唇有时会显得略淡或局部色彩还在慢慢往外透。需要给皮肤足够的平稳时间再观察整体均匀度，不要刚脱痂几天觉得颜色清淡就焦虑或急于加做。",
-      "description_en": "Right after flaking finishes, lips often pass through a transitional muted phase—especially after dark-lip neutralisation—before true undertone balance becomes clear. Allow the full settling period before judging colour evenness."
+      "title": "复看时，唇缘和唇色分开看",
+      "title_en": "Checking the outline and the colour",
+      "description": "等唇部状态稳定后，扩唇可以沿着唇峰往嘴角看，看看调整过的那一段和原来的唇缘接得顺不顺。改乌唇则可以找出原先偏暗的位置，在相近光线下对照同一处和周围唇色的差别。单张近照看不出颜色怎么变化。参照别人的照片时，可以向对方核对作品作者和拍摄时间。",
+      "description_en": "Once your lips have settled after contouring, trace the edge from the Cupid’s bow towards the corner. Does the adjusted section meet the original outline smoothly? For dark-lip correction, find the area that was darker to begin with and compare it with the surrounding colour in similar light. A single close-up tells you little about change over time. For someone else’s photos, check who did the work and when each photo was taken."
     },
     {
-      "title": "复看补色与异常就医边界",
-      "title_en": "Review, one-year touch-up and medical precautions",
-      "description": "所有唇部项目同样享有一年内免费补色，等颜色完全稳定后预约乐乐老师复看，如有局部边缘或转色不均处再针对性微调即可。如恢复期出现异常红肿持续不退、明显不适或个人体质特殊反应，请及时联系老师沟通，必要时尽早就医评估。",
-      "description_en": "All lip services include free touch-ups within one year once settled tone can be evaluated accurately. If persistent swelling, marked discomfort or unusual reactions appear during recovery, contact us immediately and consult a doctor if needed."
+      "title": "红肿一直不退，还要等脱痂吗？",
+      "title_en": "What if redness or swelling persists?",
+      "description": "纹唇后如果红肿持续不退或有明显不适，请及时就医。不要等脱痂，也不用等工作室回复。工作室可以说明当次做了哪个项目，不通过照片判断不适的原因。",
+      "description_en": "If redness or swelling persists or you feel marked discomfort after lip pigmentation, seek prompt medical care. Do not wait for the scabs to come off or for a reply from the studio. The studio can confirm which procedure you had but does not diagnose symptoms from photos."
     }
   ]
 }

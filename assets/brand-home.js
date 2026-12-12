@@ -60,6 +60,32 @@
   });
   window.matchMedia('(min-width: 961px)').addEventListener('change', e => { if(e.matches) closeMenu(); });
   document.querySelector('.site-header').classList.add('menu-ready');
+  // Show a cue only when there are columns outside the visible region.
+  document.querySelectorAll('.table-wrap').forEach(wrap => {
+    const table = wrap.querySelector('.compare-table');
+    if (!table || !table.caption || table.rows[0]?.cells.length !== 4) return;
+    const hint = document.createElement('div');
+    hint.className = 'table-hint';
+    hint.textContent = words('左右滑动查看完整表格', 'Scroll sideways to see all columns');
+    wrap.before(hint);
+    const sync = () => {
+      const overflow = wrap.scrollWidth > wrap.clientWidth + 1;
+      hint.hidden = !overflow;
+      if (overflow) {
+        wrap.tabIndex = 0;
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', table.caption.textContent);
+      } else {
+        for (const attr of ['tabindex', 'role', 'aria-label']) wrap.removeAttribute(attr);
+      }
+    };
+    sync();
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(sync);
+      observer.observe(wrap);
+      observer.observe(table);
+    } else window.addEventListener('resize', sync);
+  });
   const language = document.querySelector('.language-switch');
   const syncLanguageAnchor = () => {
     if (language) language.hash = location.hash;
