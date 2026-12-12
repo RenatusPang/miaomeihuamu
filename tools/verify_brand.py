@@ -52,6 +52,13 @@ def main():
         check(lang==('en' if route.startswith('/en/') else 'zh-CN'),route+' language')
         check(sum(t=='h1' for t,a in p.tags)==1,route+' h1 count')
         check(len(p.ids)==len(set(p.ids)),route+' duplicate IDs')
+        contact_path=('/en/' if lang=='en' else '/')+'area.html#contact'
+        triggers=[a.get('href') for t,a in p.tags if t=='a' and 'data-book' in a]
+        check(triggers==[contact_path]*(3 if route in ('/','/en/') else 2),route+' booking fallback')
+        required={'booking-dialog','booking-title','booking-note','wechat-id','copy-wechat','copy-wechat-status','qr-status','qr-retry'}
+        check(required.issubset(p.ids),route+' missing booking controls')
+        check([a.get('href') for t,a in p.tags if t=='a' and a.get('href','').startswith('tel:')]==['tel:+8619282182068']*3,route+' contact numbers')
+        check([a.get('src') for t,a in p.tags if t=='img' and a.get('class')=='qr']==['/assets/wechat-miaomeihuamu.jpg'],route+' booking QR')
         check(bool(re.search(r'<meta name="description" content="[^"]{30,}"',source)),route+' empty/short description')
         canonical=[a['href'] for t,a in p.tags if t=='link' and a.get('rel')=='canonical']
         check(canonical==[BASE+route],route+' canonical')

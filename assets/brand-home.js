@@ -136,9 +136,61 @@
     const animation = animate(dialog, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(3px)' }], { duration: 160 });
     animation?.finished.then(finish, finish);
   };
+  const copy = booking.querySelector('#copy-wechat');
+  const status = booking.querySelector('#copy-wechat-status');
+  const copyHint = status.textContent;
+  const code = booking.querySelector('.booking-code');
+  const qr = code?.querySelector('.qr');
+  const qrMessage = code?.querySelector('#qr-status');
+  const retry = code?.querySelector('#qr-retry');
+  const original = qr?.src;
+  let qrTimer;
+  function qrState(state, message) {
+    clearTimeout(qrTimer);
+    if (state) code.dataset.state = state;
+    else delete code.dataset.state;
+    qrMessage.textContent = message;
+    const showRetry = state === 'slow' || state === 'failed';
+    if (!showRetry && document.activeElement === retry) copy.focus({ preventScroll: true });
+    retry.hidden = !showRetry;
+  }
+  function checkCode() {
+    if (!booking.open || !qr) return;
+    if (qr.complete) {
+      if (qr.naturalWidth) qrState('', '');
+      else qrState('failed', words('二维码加载失败', 'QR code unavailable'));
+      return;
+    }
+    qrState('loading', words('正在加载二维码…', 'Loading QR code…'));
+    // A late success may still replace the slow hint until the user retries.
+    qrTimer = setTimeout(() => {
+      if (booking.open) qrState('slow', words('二维码加载较慢', 'Still loading…'));
+    }, 4000);
+  }
+  if (qr) {
+    // Read only the current image's state, including after a superseded request.
+    qr.addEventListener('load', checkCode);
+    qr.addEventListener('error', checkCode);
+    retry.addEventListener('click', () => {
+      if (retry.hidden || !booking.open) return;
+      const next = new URL(original);
+      next.searchParams.set('retry', Date.now());
+      qr.src = next.href;
+      checkCode();
+    });
+    booking.addEventListener('close', () => {
+      if (!booking.open) clearTimeout(qrTimer);
+    });
+  }
   document.querySelectorAll('[data-book]').forEach(link => link.addEventListener('click', e => {
     if(typeof booking.showModal !== 'function') return;
     e.preventDefault(); closeMenu(); openDialog(booking, link);
+    status.textContent = copyHint;
+    booking.scrollTop = 0;
+    if (qr) {
+      qr.loading = 'eager';
+      checkCode();
+    }
   }));
   document.addEventListener('click', e => {
     const link = e.target.closest('a[data-image]');
@@ -218,20 +270,19 @@
   });
 
   // Reuse the existing contact flow, including its manual-copy fallback.
-  const copy = document.querySelector('#copy-wechat');
-  const status = document.querySelector('#copy-wechat-status');
   function fallbackCopy(value) {
     const field = document.createElement('textarea'); field.value = value;
     field.style.position = 'fixed'; field.style.opacity = '0';
     (document.querySelector('dialog[open]') || document.body).appendChild(field); field.select();
-    const result = document.execCommand('copy'); field.remove(); return result;
+    try { return document.execCommand('copy'); }
+    finally { field.remove(); if (booking.open) copy.focus({ preventScroll: true }); }
   }
   copy.addEventListener('click', async () => {
     const value = document.querySelector('#wechat-id').textContent.trim();
     let copied = false;
     try { if(navigator.clipboard?.writeText) { await navigator.clipboard.writeText(value); copied = true; } else copied = fallbackCopy(value); }
     catch { try { copied = fallbackCopy(value); } catch { /* Manual copy remains available. */ } }
-    status.textContent = copied ? words('已复制微信号，打开微信搜索添加。', 'WeChat ID copied. Search for it in WeChat.') : words('复制未成功，请长按微信号手动复制。', 'Copy did not succeed. Select and copy the ID manually.');
+    status.textContent = copied ? words('微信号已复制。', 'WeChat ID copied.') : words('复制失败，请长按微信号复制。', 'Copy failed. Press and hold the ID.');
   });
 
   // CMS content is pre-rendered by the publishing workflow, including hidden
