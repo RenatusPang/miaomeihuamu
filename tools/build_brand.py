@@ -863,7 +863,7 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
                 records.append({'@type':'ListItem','position':len(records)+1,'item':item})
         page['mainEntity']={'@type':'ItemList','numberOfItems':len(records),'itemListElement':records}
     if article_data:
-        page.update(headline=title,dateModified=DATE,author={'@type':'Person','name':'乐乐老师','url':BASE+'/about.html'})
+        page.update(headline=title,dateModified=max(DATE,'2026-12-14') if key=='guide' else DATE,author={'@type':'Person','name':'乐乐老师','url':BASE+'/about.html'})
         page.pop('articleBody',None)
         page['mainEntityOfPage']=canonical
         if article_data['slug']=='wild-brow-9-steps':
@@ -940,7 +940,7 @@ def build():
             node=ET.SubElement(root,'{'+ns+'}url');ET.SubElement(node,'{'+ns+'}loc').text=url
         modified=node.find('{'+ns+'}lastmod')
         if modified is None:modified=ET.SubElement(node,'{'+ns+'}lastmod')
-        modified.text=max(DATE,'2026-12-14') if path in ('/','/en/') else DATE
+        modified.text=max(DATE,'2026-12-14') if path in ('/','/en/',route('guide',0),route('guide',1)) else DATE
     ET.indent(tree,space='  ')
     sitemap.write_bytes(ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True))
     (ROOT/'content/brand/routes.json').write_text(json.dumps(GENERATED,indent=2)+'\n',encoding='utf-8',newline='\n')

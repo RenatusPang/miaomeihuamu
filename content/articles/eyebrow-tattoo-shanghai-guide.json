@@ -1,33 +1,43 @@
 {
   "slug": "eyebrow-tattoo-shanghai-guide",
-  "title": "选择纹眉工作室：从作品到到店设计",
-  "title_en": "Choosing a brow studio in Shanghai: from work records to consultation",
-  "intro": "在上海找纹绣工作室，很容易被“野生眉”“黑科技”“网红款”等名词绕晕。按下面四个实际能落地的核对步骤走，到店前就能过滤掉大半风险。",
-  "intro_en": "Choosing a permanent makeup studio in Shanghai is much clearer when you focus on verifiable evidence rather than marketing labels. These four practical checks cut through most guesswork before you decide.",
+  "title": "上海纹眉哪家好？从一张正脸照看起",
+  "title_en": "Shanghai brow studio guide",
+  "intro": "在上海选纹眉店，先找一组和自己原眉相近的作品，问清楚照片里是谁做的、预约那天谁画眉形、谁来操作。想要素颜时看着自然，正脸照看眉尾落在哪儿，近照看线条怎么接上自己的眉毛。",
+  "intro_en": "Look for work on brows similar to yours. Ask who did the work and who will draw and apply your design. A front view shows where the tail ends. A close-up shows how the strokes meet the existing hairs.",
   "sections": [
     {
-      "title": "第一步：线上先筛真实作品与本地实体一致度",
-      "title_en": "Step 1: Verify real portfolios and consistent studio identity",
-      "description": "先看作品是不是实拍、全脸照和局部细节照是否都敢放出来，看线条在真实皮肤纹理上的样子，而不是全脸磨皮滤镜图。同时核对门店公开地址、电话和主体是否一致：例如描眉画目工商注册在浦东三林镇，门店位置就在前滩南侧三林长清路1200弄39号1613室（即大众点评前滩店，只有这一家实体门店，没有其他分店）。",
-      "description_en": "Check whether portfolios show real skin texture in both full-face portraits and close-ups rather than heavily smoothed filters, and confirm that the studio’s address, phone number and business registration match one physical location."
+      "title": "只看一只眉毛，很难判断眉尾该留多长",
+      "title_en": "How long should the tail be?",
+      "description": "把照片缩到能看见整张脸。顺着眉峰往外看，眉尾和外眼角之间还留了多少空隙？再把手指盖住眉尾最外面的一小截，看看眼神有什么变化。你喜欢的可能是那一点轻轻上扬的弧度。换到自己脸上，照搬长度反而会让眉尾拖得太远。",
+      "description_en": "Zoom out to see the whole face. Follow the arch towards the outer corner of the eye. Cover the last few millimetres of the brow with a finger and notice how the expression changes. You may like the slight lift of the curve, even if the same length would extend too far on your face.",
+      "image": "/assets/uploads/images/confirmed/xhs-short-brow-tail.png",
+      "image_alt": "女士正脸和眉眼局部，便于对照眉尾与外眼角的位置",
+      "image_alt_en": "Front view and inset showing the position of the brow tail relative to the eye",
+      "image_caption": "描眉画目·定制美学作品。正脸看两边眉尾的落点，右下角看眉峰的转折。",
+      "image_caption_en": "Miaomeihuamu portfolio. Compare the tails in the full view and the arch in the inset."
     },
     {
-      "title": "第二步：到店前准备3张参考资料，让沟通精准一半",
-      "title_en": "Step 2: Bring three simple references to your consultation",
-      "description": "预约免费面诊时，可以手机里提前存两三张资料：平时素颜或只画底妆的自然光正脸照、平时习惯自己画完眉的样子，以及1–2张你觉得“看着顺眼”的眉形图。老师结合这些直观偏好加上本人骨相观察，能很快明白你到底想要偏温柔柔和，还是更干练有神的感觉。",
-      "description_en": "Before a consultation, save a natural-light bare-skin front photo, a photo of how you normally draw your brows, and one or two reference styles you find appealing. Those give clear context alongside your facial bone structure."
+      "title": "眉尾稀，为什么还要看眉毛中间？",
+      "title_en": "For a sparse tail, look at the middle too",
+      "description": "有的人眉头和眉身已经很浓，到了外眼角上方突然淡下去。看这类作品，可以从有毛的地方往外找，看看线条从哪里开始变细，眉身下缘有没有突然多出一道深色的边。只有刚做完的照片，看不出之后颜色会淡到什么程度。想看留色，得问清照片是哪天拍的、拍之前有没有补过色。",
+      "description_en": "Some brows are dense through the middle and thin out above the outer corner of the eye. Follow the hairs outwards. Notice where the strokes taper and whether a dark edge appears underneath. To judge retention, ask how long after the appointment a photo was taken and whether there had been a touch-up.",
+      "image": "/assets/works/women-brow-arch-detail.jpg",
+      "image_alt": "眉峰到眉尾的线条走向和线条间的皮肤留白",
+      "image_alt_en": "Close-up of the arch, tapered tail and visible skin between strokes",
+      "image_caption": "另一组作品的近照。可以看毛流方向和间隙，不能据此判断长期留色。",
+      "image_caption_en": "A separate example shows stroke direction and spacing. It does not establish long-term retention."
     },
     {
-      "title": "第三步：体验先画再定的试画过程，问清4个条款",
-      "title_en": "Step 3: Review the trial drawing and confirm four clear terms",
-      "description": "正规私人定制一定是“先设计看效果，再谈做不做”。在描眉画目，到店设计免费且预留约30–45分钟；上操作台前应逐项确认清楚：①是否乐乐老师本人亲自操作；②一次性针头耗材现场拆封与卫生情况；③门店不做升单、全部透明按确认项目执行（具体价格可先在大众点评门店页核对）；④一年内免费补色政策与本次项目的恢复边界（比如仪器野生眉没有尴尬期、当天可碰水，手工类与唇部类则各有结痂与护理要求）。",
-      "description_en": "A genuine bespoke visit always shows you the pencilled design first—at Miaomeihuamu this 30–45 minute step is free with zero obligation. Before proceeding, confirm four items: Lele performs the work herself, single-use needles are opened on site, no upselling occurs, and you understand both the 1-year free touch-up scope and service-specific aftercare."
+      "title": "看中的作品，预约时能约到同一位老师吗？",
+      "title_en": "Can you book the person whose work you liked?",
+      "description": "把喜欢的那张图发给店里，请对方确认作品出自哪位老师。连锁店要核对具体分店和排班，个人工作室也要问清试画和操作分别由谁负责。描眉画目·定制美学在上海浦东三林、前滩南侧，只有这一家店，眉形设计和纹眉操作都由乐乐老师本人完成。",
+      "description_en": "Send the example to the studio and ask who created it. For a chain, check the branch and schedule. At an independent studio, confirm who draws the shape and who performs the work. At Miaomeihuamu’s only studio in Sanlin, south of Qiantan in Pudong, Shanghai, Lele does both."
     },
     {
-      "title": "第四步：联系确认预约时间与地铁到店路线",
-      "title_en": "Step 4: Confirm your slot and metro route",
-      "description": "因为工作室为单店一对一预约制，建议提前通过微信 MiaoMeiHuaMu 或电话 19282182068 沟通想做的项目和方便时段，避免空跑。工作室营业时间为周一至周日10:00–20:00，地铁6号线灵岩南路站2号口出来往西步行约300米即到森宏·旗臻小区。",
-      "description_en": "Because consultations and treatments are handled one-to-one by appointment, reach out on WeChat (MiaoMeiHuaMu) or +86 192 8218 2068 beforehand. The studio is open daily 10:00–20:00, about a 300-metre walk west from Exit 2 of Lingyan South Road Metro Station (Line 6)."
+      "title": "试画时，把平时最难画的那一边指出来",
+      "title_en": "Show the side you find hardest to draw",
+      "description": "如果每天都要擦掉重画右边眉尾，试画时就从右边看起。坐直、放松额头，拿镜子离远一点，再像平常说话那样笑一下。要是眉峰一抬就显得太挑，可以请老师只改那一小段，其他地方先留着。两次画法差在哪儿，自己能看明白了，再决定做不做。",
+      "description_en": "If you redraw the right tail every morning, start there. Sit upright, relax your forehead, hold the mirror farther away and smile. If the arch looks too high when you move, ask to change just that section. Compare the two drawings before deciding."
     }
   ]
 }
