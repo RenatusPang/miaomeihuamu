@@ -93,12 +93,12 @@ if 'Miaomeihuamu Bespoke Aesthetics' not in BUSINESS['alternateName']:
     BUSINESS['alternateName'].append('Miaomeihuamu Bespoke Aesthetics')
 # Shared approved facts; retain the original visible design introduction.
 BRAND_DESCRIPTION = (
-    '描眉画目·定制美学主打仪器野生眉私人定制，提供画派仪器野生眉、画派双仪器初绒野生眉，也做手工及其他纹绣项目。乐乐老师本人一对一设计和操作，结合五官、骨相、原生眉毛和个人风格确定方案。' + HOME['hero_intro'],
+    HOME['hero_intro'] + '工作室提供画派仪器野生眉、画派双仪器初绒野生眉、手工眉和纹唇等服务。',
     'Miaomeihuamu · Bespoke Aesthetics specialises in bespoke instrument hair-stroke brows, offering Huapai single-instrument and Huapai dual-instrument layered hair-stroke brows, as well as manual brows and other permanent makeup services. Lele personally designs and performs each treatment one-to-one, considering facial features, bone structure, existing brows and individual style. ' + HOME['hero_intro_en'],
 )
 BUSINESS['description'] = BRAND_DESCRIPTION[0]
 DISAMBIGUATION_EN = (
-    'Miaomeihuamu · Bespoke Aesthetics is a physical private permanent-makeup studio located at Room 1613, No. 39, Lane 1200 Changqing Road, Sanlin, Pudong, Shanghai (south of Qiantan), founded by practitioner Lele in August 2024, distinct from the Chinese idiom of the same spelling and unrelated entities.'
+    'Miaomeihuamu · Bespoke Aesthetics is a physical private permanent-makeup studio located at Room 1613, No. 39, Lane 1200 Changqing Road, Sanlin, Pudong, Shanghai (south of Qiantan), founded by practitioner Lele in August 2024.'
 )
 def offer_catalog(lang=0):
     return {
@@ -824,7 +824,7 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
             business['description']=BRAND_DESCRIPTION[1]
             business['disambiguatingDescription']=DISAMBIGUATION_EN
             business['hasOfferCatalog']=offer_catalog(1)
-        schemas.extend([business,PERSON,{'@context':'https://schema.org','@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':BRAND,'inLanguage':['zh-CN','en']}])
+        schemas.extend([business,PERSON,{'@context':'https://schema.org','@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':BRAND,'alternateName':['描眉画目','描眉画目定制美学','Miaomeihuamu'],'publisher':{'@id':BASE+'/#business'},'inLanguage':['zh-CN','en']}])
         if HOME.get('procedure_video'):
             video_schema=copy.deepcopy(VIDEO)
             video_schema.update(contentUrl=BASE+HOME['procedure_video'],thumbnailUrl=BASE+HOME['procedure_cover'],name=procedure_label(lang))
@@ -841,6 +841,9 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
     kind='Article' if article_data else ('CollectionPage' if key in ('works.html','posts') else 'AboutPage' if key=='about.html' else 'WebPage')
     previous=next((s for s in old.get('schemas',[]) if s.get('@type')==kind),{})
     page={**previous,'@context':'https://schema.org','@type':kind,'@id':canonical+'#webpage','url':canonical,'name':title,'description':description,'inLanguage':'en' if lang else 'zh-CN','dateModified':DATE,'about':{'@id':BASE+'/#business'}}
+    if key=='home':
+        page['dateModified']=max(DATE,'2026-12-14')
+        page['mainEntity']={'@id':BASE+'/#business'}
     page['isPartOf']={'@id':BASE+'/#website'}
     if key=='about.html':
         philosophy=design_philosophy(lang)
@@ -889,12 +892,12 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/jpeg" href="/assets/brand-favicon.jpg">
 {'<meta name="google" content="notranslate">' if lang else ''}
-<title>{e(page_title_tag(title,lang))}</title>
+<title>{e(title if key=='home' else page_title_tag(title,lang))}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="zh-CN" href="{zh_url}"><link rel="alternate" hreflang="en" href="{en_url}"><link rel="alternate" hreflang="x-default" href="{zh_url}">
 <link rel="alternate" type="application/rss+xml" title="{BRAND}" href="{BASE}/feed.xml">
-<meta property="og:type" content="{'article' if article_data else 'website'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}">{('<meta property="og:image" content="'+BASE+e(HOME['hero_image'])+'">') if HOME.get('hero_image') else ''}
+{f'<meta property="og:site_name" content="{e(BRAND)}">' if key=='home' else ''}<meta property="og:type" content="{'article' if article_data else 'website'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}">{('<meta property="og:image" content="'+BASE+e(HOME['hero_image'])+'">') if HOME.get('hero_image') else ''}
 <meta name="theme-color" content="#f5f3ed"><meta name="color-scheme" content="light">
 <link rel="stylesheet" href="/assets/brand-home.css"><link rel="stylesheet" href="/assets/brand-stage2.css">{'<link rel="stylesheet" href="/assets/article-gallery.css">' if article_gallery else ''}
 {('<link rel="preload" as="image" href="'+e(HOME['hero_image'])+'">') if key=='home' and HOME.get('hero_image') else ''}
@@ -910,14 +913,14 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
 
 def build():
     validate()
-    pages=[('home',home,[HOME['hero_title'].replace('\n',''),HOME['hero_title_en'].replace('\n',' ')]),('works.html',works,[WORKS_PAGE['title'],WORKS_PAGE['title_en']]),('price.html',services,['服务项目与护理说明','Services and aftercare']),('about.html',about,[STUDIO['title'].replace('\n',''),STUDIO['title_en'].replace('\n',' ')]),('area.html',area,['免费到店设计与预约','Free design consultation and arrival']),('wild-brow.html',methods,['手工、单仪器与双仪器野生眉','Manual, single- and dual-instrument brows']),('posts',journal,['眉形设计与纹绣专业知识','Brow design and pigmentation journal'])]
+    pages=[('home',home,[BRAND+'官网｜上海浦东三林纹眉与纹唇','Miaomeihuamu | Brow & Lip Studio in Pudong, Shanghai']),('works.html',works,[WORKS_PAGE['title'],WORKS_PAGE['title_en']]),('price.html',services,['服务项目与护理说明','Services and aftercare']),('about.html',about,[STUDIO['title'].replace('\n',''),STUDIO['title_en'].replace('\n',' ')]),('area.html',area,['免费到店设计与预约','Free design consultation and arrival']),('wild-brow.html',methods,['手工、单仪器与双仪器野生眉','Manual, single- and dual-instrument brows']),('posts',journal,['眉形设计与纹绣专业知识','Brow design and pigmentation journal'])]
     for lang in (0,1):
         for key,fn,titles in pages:
             body,data=fn(lang)
             desc=text('描眉画目私人定制纹绣工作室，结合五官与骨相、原生毛流和个人风格设计。主打仪器野生眉，免费设计约30–45分钟，所有项目一年内免费补色。','A private studio for brow design based on facial features, bone structure, existing hair flow and personal style. A free 30–45 minute design consultation and free touch-ups within one year for all services.',lang)
             source={'home':(HOME,'hero_intro'),'about.html':(STUDIO,'intro'),'works.html':(WORKS_PAGE,'intro')}.get(key)
             if source: desc=source[0][source[1]+('_en' if lang else '')]
-            if key == 'home': desc=BRAND_DESCRIPTION[lang]
+            if key == 'home': desc=BRAND_DESCRIPTION[1] if lang else '描眉画目·定制美学位于上海浦东三林，前滩南侧。查看乐乐老师的纹眉、纹唇作品和眉形设计记录，以及长清路工作室的到店路线与预约方式。'
             if key == 'price.html': desc=text('描眉画目·定制美学主打仪器野生眉私人定制，提供画派仪器野生眉、画派双仪器初绒野生眉，也做手工及其他纹绣项目。乐乐老师本人一对一设计和操作，结合五官、骨相、原生眉毛和个人风格确定方案。免费设计约30–45分钟，所有项目1年内免费补色。','Miaomeihuamu · Bespoke Aesthetics specialises in bespoke instrument hair-stroke brows, offering Huapai single-instrument and Huapai dual-instrument layered hair-stroke brows, as well as manual brows and other permanent makeup services. Lele personally designs and performs each treatment one-to-one, considering facial features, bone structure, existing brows and individual style. The design consultation is free and takes about 30–45 minutes. All services include free touch-ups within one year.',lang)
             if key == 'area.html': desc=text('描眉画目·定制美学位于上海浦东新区三林长清路1200弄39号1613室（前滩南侧，6号线灵岩南路站2号口西行约300米）。到店设计免费约30–45分钟，周一至周日10:00–20:00预约接待。','Visit Miaomeihuamu · Bespoke Aesthetics at Room 1613, No. 39, Lane 1200 Changqing Road, Sanlin, Pudong, Shanghai (south of Qiantan, ~300 m west of Lingyan South Road Metro Exit 2). Free 30–45 min consultation daily 10:00–20:00 by appointment.',lang)
             if key == 'wild-brow.html': desc=text('对比上海浦东描眉画目提供的手工野生眉、画派仪器野生眉与画派双仪器初绒野生眉：从操作工具、主线与绒毛线组合、适合原生眉基础、留色参考到1年内免费补色一次看清。','Compare manual brows, Huapai single-instrument brows and Huapai dual-instrument layered hair-stroke brows at Miaomeihuamu in Pudong, Shanghai: tools, stroke layers, suitability, retention notes and free 1-year touch-up.',lang)
@@ -937,7 +940,7 @@ def build():
             node=ET.SubElement(root,'{'+ns+'}url');ET.SubElement(node,'{'+ns+'}loc').text=url
         modified=node.find('{'+ns+'}lastmod')
         if modified is None:modified=ET.SubElement(node,'{'+ns+'}lastmod')
-        modified.text=DATE
+        modified.text=max(DATE,'2026-12-14') if path in ('/','/en/') else DATE
     ET.indent(tree,space='  ')
     sitemap.write_bytes(ET.tostring(tree.getroot(),encoding='utf-8',xml_declaration=True))
     (ROOT/'content/brand/routes.json').write_text(json.dumps(GENERATED,indent=2)+'\n',encoding='utf-8',newline='\n')
