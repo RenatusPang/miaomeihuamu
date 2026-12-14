@@ -222,7 +222,11 @@ def booking_dialog(lang):
 <a class="dialog-phone" href="tel:+8619282182068">{text('电话：19282182068','Phone: +86 192 8218 2068',lang)}</a>
 </div></div></dialog>'''
 
+SITE_ICP = "沪ICP备2026068200号-1"
+
 def footer(lang, article_gallery=False):
+    if not re.fullmatch(r"沪ICP备2026068200号-[1-9][0-9]*", SITE_ICP):
+        raise ValueError("Verify the website ICP number in Aliyun before building")
     controls = ''
     lightbox_class = ''
     lightbox_image = '<img id="enlarged-image" alt="">'
@@ -230,7 +234,7 @@ def footer(lang, article_gallery=False):
         lightbox_class = ' article-image-dialog'
         lightbox_image = f'<div class="article-image-viewport" tabindex="0" role="region" aria-label="{text("图片，可放大后滚动查看","Image; scroll to explore when zoomed in",lang)}">{lightbox_image}</div>'
         controls = f'<nav class="article-gallery-controls" aria-label="{text("步骤图片切换","Step image navigation",lang)}"><button type="button" data-gallery-previous aria-label="{text("上一张图片","Previous image",lang)}">{text("上一张","Previous",lang)}</button><span class="article-gallery-tools"><button type="button" data-gallery-zoom aria-pressed="false" data-zoom-label="{text("查看原图","Zoom in",lang)}" data-fit-label="{text("适应屏幕","Fit image",lang)}">{text("查看原图","Zoom in",lang)}</button><span data-gallery-position role="status" aria-live="polite"></span></span><button type="button" data-gallery-next aria-label="{text("下一张图片","Next image",lang)}">{text("下一张","Next",lang)}</button></nav>'
-    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand">{text(BRAND,BRAND_EN,lang)}</div><div class="footer-links"><a href="{route('works.html',lang)}">{text('作品记录','Work records',lang)}</a><a href="{route('price.html',lang)}">{text('全部项目','All services',lang)}</a><a href="{route('posts',lang)}">{text('专业知识','Journal',lang)}</a><a id="reviews" href="{DIANPING}" target="_blank" rel="noopener noreferrer">{text('大众点评门店信息','Current Dianping listing',lang)}</a></div></div><div class="footer-bottom"><span>{text('上海市浦东新区三林镇描眉画目美容店 · 2024年8月开业','Opened August 2024 · Private studio in Pudong, Shanghai',lang)}</span><span>© {text(BRAND,BRAND_EN,lang)}</span></div></div></footer>
+    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand">{text(BRAND,BRAND_EN,lang)}</div><div class="footer-links"><a href="{route('works.html',lang)}">{text('作品记录','Work records',lang)}</a><a href="{route('price.html',lang)}">{text('全部项目','All services',lang)}</a><a href="{route('posts',lang)}">{text('专业知识','Journal',lang)}</a><a id="reviews" href="{DIANPING}" target="_blank" rel="noopener noreferrer">{text('大众点评门店信息','Current Dianping listing',lang)}</a></div></div><div class="footer-bottom"><span>{text('上海市浦东新区三林镇描眉画目美容店 · 2024年8月开业','Opened August 2024 · Private studio in Pudong, Shanghai',lang)}</span><span>© {text(BRAND,BRAND_EN,lang)}</span></div><div class="footer-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{SITE_ICP}</a></div></div></footer>
 <div class="mobile-contact" aria-label="{text('快捷预约','Contact options',lang)}"><a href="tel:+8619282182068">{text('电话咨询','Call',lang)}</a>{button(text('预约免费设计','Free design consultation',lang),lang)}</div>
 {booking_dialog(lang)}
 <dialog class="dialog image-dialog{lightbox_class}" id="image-dialog" aria-label="{text('作品大图','Enlarged work photograph',lang)}"><div class="dialog-content"><button class="close-dialog" type="button" data-close aria-label="{text('关闭大图','Close image',lang)}">×</button>{lightbox_image}<p id="image-caption"></p>{controls}</div></dialog>
