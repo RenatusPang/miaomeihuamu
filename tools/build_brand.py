@@ -555,7 +555,7 @@ def works(lang):
     body+=f'<section class="wrap section selected-works">{case_pair(lang)}</section>'
     details=selection('detail')
     if details:
-        body+='<section class="wrap section closeup-pair"><div><h2 class="section-title">'+text('眉形轮廓、结构与毛流细节','Brow contours, structure and hair-flow detail',lang)+'</h2></div>'+''.join(work_figure(r,lang) for r in details)+'</section>'
+        body+='<section class="wrap section closeup-pair"><div><h2 class="section-title">'+text('眉形轮廓、结构与毛流细节','Brow contours, structure and hair-flow detail',lang)+'</h2>'+f'''<a class="text-link" href="{route('guide',lang)}">{text('选纹眉工作室，正脸照和近照分别看什么？','Choosing a brow studio: what to look for in portraits and close-ups',lang)}</a></div>'''+''.join(work_figure(r,lang) for r in details)+'</section>'
     body+=f'<section class="wrap section archive" id="archive"><h2 class="section-title">{text("按项目浏览全部记录","Browse all work records",lang)}</h2><p class="archive-note">{text("展开项目查看照片，点击图片可放大。未标注恢复时间的记录，不用于判断长期留色。","Open a category and select an image to enlarge it. Images without a documented healing stage do not establish long-term pigment retention.",lang)}</p>'
     for cat,zh,en in CATEGORIES:
         records,markup=gallery_records(cat,lang)
