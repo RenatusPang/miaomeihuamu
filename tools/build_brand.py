@@ -890,7 +890,7 @@ def render(key,path,lang,title,description,body,faq_data,article_data=None):
 <html lang="{'en' if lang else 'zh-CN'}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/jpeg" href="/assets/brand-favicon.jpg">
+<link rel="icon" type="image/jpeg" href="/assets/brand-favicon.jpg">{'\n<meta name="360-site-verification" content="11ef10d4e1e0960e535535b503495003" />' if key=='home' and not lang else ''}
 {'<meta name="google" content="notranslate">' if lang else ''}
 <title>{e(title if key=='home' else page_title_tag(title,lang))}</title>
 <meta name="description" content="{e(description)}">
