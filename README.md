@@ -4,7 +4,7 @@ Production website for a private eyebrow studio in Shanghai Pudong.
 
 **Live:** https://miaomeihuamu.com/
 
-Static HTML on GitHub Pages. No framework. Content is edited through Pages CMS (`.pages.yml`) or by commit.
+Static HTML deployed in mainland China on **Alibaba Cloud ECS (Shanghai)** over HTTPS (Caddy), with China MIIT ICP filing (**沪ICP备2026068200号-1**) and Public Security filing (**沪公网安备31010402009073号**). No framework. This GitHub repository holds the public source files and release history; content is edited in `content/*.json` and built via `tools/build_brand.py` before syncing to the Shanghai ECS production server.
 
 ## Why this repository is public
 
@@ -33,7 +33,7 @@ These are release rules, not suggestions:
 
 1. Edit through Pages CMS or commit directly.
 2. Run `website-fact-check` against the changed files.
-3. Deploy on merge to `main`.
+3. Build locally (`tools/build_brand.py`), verify, push to `main`, and sync the built static output to the Shanghai Alibaba Cloud ECS production server.
 
 The checker is read-only; it never edits the site. A failing check is reviewed by a human, who decides which surface is wrong, before the release goes out.
 
@@ -66,6 +66,6 @@ CNAME               custom domain
 
 ## 中文概要
 
-这是描眉画目·定制美学的官网源码：静态 HTML，GitHub Pages 部署，Pages CMS 维护。
+这是描眉画目·定制美学的官网源码（静态 HTML，无框架）。**正式生产官网 `https://miaomeihuamu.com/` 已于 2026 年 12 月 14 日完成工信部 ICP 备案（`沪ICP备2026068200号-1`）及公安联网备案（`沪公网安备31010402009073号`），并正式部署于中国大陆上海阿里云 ECS 服务器（Caddy HTTPS 托管，国内直连访问）**；本 GitHub 仓库仅用于官网源码托管、版本记录与内容一致性校验。
 同一事实同时出现在正文、JSON-LD、`ai/*.json`、`llms.txt` 和 `.well-known/ai.txt`；
-发布前用 website-fact-check 检查这些出口是否一致。代码 MIT，文案与图片版权归门店。
+发布前用 website-fact-check 与站内校验脚本检查这些出口是否一致。代码 MIT，文案与图片版权归门店。
